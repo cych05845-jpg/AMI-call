@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0A0C10">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>AMI 啟動系統｜嘉義基督教醫院</title>
+<title>急重症啟動平台｜嘉義基督教醫院</title>
 <!-- 嘉基急診帳號中心（員編＋PIN 單一登入） -->
 <script src="https://cych05845-jpg.github.io/ed-account/account-sdk.js"></script>
+<script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license (qrcode-generator 1.4.4) */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(t,r){var e=n("友");if(2!=e.length||38726!=(e[0]<<8|e[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+</script>
 <!--
   AMI 啟動系統 v1.4（前端）— 外觀與操作沿用 ECPR v4.1
   部署：把下面 API 換成你的 Apps Script 網頁應用程式網址，放上 GitHub Pages。
@@ -217,6 +220,65 @@
   html[data-theme=light] .spin{border-color:rgba(15,23,42,.2);border-top-color:#111827}
   .theme-btn{min-width:38px;justify-content:center}
   #loginTheme{position:fixed;top:12px;right:12px;z-index:5}
+
+  /* ══ 院內急救面板：色彩照智慧化急救平台（固定淺色，深色模式下也一致）══ */
+  .mods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .mod{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;min-height:150px;border-radius:16px;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--text);font-family:inherit;cursor:pointer}
+  .mod .mi{font-size:2.4rem}.mod b{font-size:1.35rem}.mod small{color:var(--text2)}.mod.off{opacity:.4;cursor:not-allowed}
+  .qrbox{display:flex;justify-content:center;margin-top:10px}.qrbox svg{background:#fff;padding:6px;border-radius:8px;width:160px;height:160px}
+  .scanbox{margin-top:10px}.scanbox .inp{font-size:1rem}
+  .ap-arr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e7f6f5;border:1px solid #9fd6d3;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+  .ap-arr input{padding:9px;border:1px solid #c9d1db;border-radius:6px;width:140px;color:#1d252c;background:#fff}.ap-arr button{background:#147c7b;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:700}
+  .acsp{background:#fff;color:#1d252c;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:15px}
+  .acsp button{font-family:inherit}
+  .ap-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.ap-hd h2{font-size:1.35rem;margin:0;flex:1;white-space:nowrap}
+  .ap-back{border:1px solid #d9dee5;background:#f6f7f9;border-radius:8px;padding:8px 12px;cursor:pointer;color:#1d252c}
+  .ap-chip{border:1px solid #f3b4ad;background:#fff0ee;color:#c8352e;border-radius:20px;padding:6px 14px;font-weight:600}
+  .ap-lock{background:#fff4df;border:1px solid #e9c37a;color:#7a4a00;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+  .ap-lock button{margin-left:8px;border:1px solid #b97012;background:#fff;color:#b97012;border-radius:6px;padding:4px 10px;cursor:pointer}
+  .ap-id{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:10px;align-items:end;margin-bottom:10px}
+  .ap-id label{display:block;font-size:.8rem;color:#66717c;margin-bottom:4px}.ap-id input{width:100%;padding:11px;border:1px solid #d9dee5;border-radius:8px;font-size:.95rem;color:#1d252c;background:#fff}
+  .ap-match{background:#2459a6;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;cursor:pointer;min-height:46px}.ap-match.ok{background:#197a45}
+  .ap-rec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f6f7f9;border:1px solid #d9dee5;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+  .ap-rec .sp{flex:1}.ap-rec button{border:1px solid #c9d1db;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;color:#1d252c;min-height:40px}
+  .ap-rec button.exp{background:#c8352e;color:#fff;border-color:#c8352e}.ap-rec button:disabled{opacity:.45;cursor:not-allowed}
+  .ap-grid{display:grid;grid-template-columns:1fr 1.4fr 1fr 1fr;gap:12px}
+  @media(max-width:1100px){.ap-grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.ap-grid{grid-template-columns:1fr}.ap-id{grid-template-columns:1fr 1fr}}
+  .ap-col{border:1px solid #d9dee5;border-radius:10px;overflow:hidden;background:#f6f7f9;display:flex;flex-direction:column}
+  .ap-h{color:#fff;text-align:center;font-weight:800;font-size:1.25rem;padding:12px}.ap-h.gray{background:#5f5f5f}.ap-h.orange{background:#ee7322}
+  .ap-h.sub{background:#8c96a6;font-size:.9rem;padding:7px;margin:4px -8px}
+  .ap-b{padding:8px;display:flex;flex-direction:column;gap:6px}
+  .ab{min-height:48px;padding:10px;border:1px solid #c9d1db;border-radius:6px;background:#fff;color:#1d252c;font-size:1rem;cursor:pointer;text-align:center}
+  .ab:hover:not(:disabled){border-color:#8c96a6}.ab:disabled{opacity:.5;cursor:not-allowed}
+  .ab.red{background:#e8231f;border-color:#e8231f;color:#fff}
+  .ab.cyc{background:#d9342b;border-color:#d9342b;display:flex;flex-direction:column;gap:2px}.ab.cyc small{font-weight:400;opacity:.92}
+  .ab.cyc.late{animation:apl 1s infinite alternate}@keyframes apl{to{background:#8f1712}}
+  @media (prefers-reduced-motion:reduce){.ab.cyc.late{animation:none;outline:3px solid #f5a623}}
+  .ab.st.on{background:#eaf7ef;border-color:#197a45;color:#197a45;font-weight:700}.ab.sel{background:#edf4ff;border-color:#2459a6;color:#2459a6;font-weight:700}
+  .ab .cnt,.cnt{display:inline-block;min-width:22px;border-radius:11px;background:#197a45;color:#fff;font-size:.8rem;padding:0 6px}
+  .ap-done summary{cursor:pointer;color:#66717c;font-size:.9rem;padding:6px 2px}.ap-done div{font-size:.88rem;padding:3px 4px}.ap-done small{color:#2459a6;margin-left:4px}
+  .ap-col.mid{background:#bfe6ee;padding:0}
+  .ap-time{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eef5d5;padding:10px}
+  .ap-time label{font-size:.78rem;color:#4b5563}.ap-time .tv{background:#fff;border:1px solid #d9dee5;border-radius:6px;padding:7px 9px;font-size:.92rem;min-width:118px}
+  .ap-time .tmr{flex:1;min-width:110px;text-align:center;font-size:2rem;font-weight:800;background:#d9f5fb;border:1px solid #b5e3ee;border-radius:6px;padding:4px 8px}
+  .ap-time .start{background:#d0342c;color:#fff;border:0;border-radius:8px;padding:14px 24px;font-size:1.15rem;cursor:pointer}.ap-time .start:disabled{background:#8c96a6;cursor:default}
+  .ap-log{flex:1;max-height:520px;overflow-y:auto}
+  .lr{display:grid;grid-template-columns:86px 1fr 52px;align-items:center;border-bottom:1px solid #a9d6e1;font-size:.95rem}
+  .lr>span{padding:9px 8px}.lr.hd{background:#6f9cf7;color:#fff;font-weight:800;position:sticky;top:0;z-index:1}.lr.hd>span{border-right:1px solid rgba(255,255,255,.35)}
+  .lr>span:nth-child(1){border-right:1px solid #a9d6e1}.lr>span:nth-child(3){text-align:center;border-left:1px solid #a9d6e1}
+  .lr small{color:#66717c}.lr.ami{background:#dcebf7}.lr.drug{background:#fbe3d4}.lr.special{background:#fff4df}.lr.state{background:#e4f4e9}
+  .lr .tedit{cursor:pointer;text-decoration:underline dotted}.lr .x{border:0;background:none;color:#c8352e;font-size:1.15rem;font-weight:700;cursor:pointer;min-width:36px;min-height:34px}
+  .ap-dels{font-size:.8rem;color:#66717c;padding:4px 10px}
+  .ap-note{display:flex;gap:6px;padding:8px;background:#eaf6f9}.ap-note input{flex:1;padding:10px;border:1px solid #c9d1db;border-radius:6px;color:#1d252c;background:#fff}
+  .ap-note button{border:0;background:#2459a6;color:#fff;border-radius:6px;padding:0 16px;cursor:pointer}
+  .dg{display:flex;align-items:stretch;min-height:54px;border:1px solid #e9a37b;border-radius:4px;padding:0;overflow:hidden;cursor:pointer;background:#f4b896;color:#1d252c;font-size:1.05rem}
+  .dg span{flex:1;display:grid;place-items:center;padding:8px}.dg b{width:52px;display:grid;place-items:center;background:#fff;font-size:1.1rem}.dg:disabled{opacity:.5}
+  .pk-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ap-sum{background:#f6f7f9;color:#1d252c;border:1px solid #d9dee5;border-radius:8px;padding:10px;font-size:.9rem;line-height:1.6}
+  .exd{background:#fff;color:#111;border-radius:8px;padding:14px;max-height:64vh;overflow:auto;font-size:.88rem}
+  .exd h1{font-size:1.15rem;margin-bottom:8px}.exd h2{font-size:1rem;margin:14px 0 6px;border-left:5px solid #c62828;padding-left:8px}.exd h3{font-size:.92rem;margin:10px 0 4px;color:#333}
+  .exd .exmeta{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px;border:1px solid #ccc;border-radius:6px}
+  .exd table{width:100%;border-collapse:collapse;margin-bottom:6px}.exd th,.exd td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}.exd th{background:#eee}.exd .exfoot{font-size:.75rem;color:#666;margin-top:12px}
 </style>
 </head>
 <body>
@@ -225,7 +287,7 @@
 <div id="loginScreen">
   <div class="chip theme-btn" id="loginTheme" onclick="themeCycle()" title="切換深色／淺色"><span class="themeIc"></span></div>
   <div class="login-card">
-    <div class="logo"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="1.6"/><path d="M3.5 12h4l1.6-3 2.4 6 2-4.5 1.3 1.5H20.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>AMI 啟動系統</h1><p>嘉義基督教醫院 急診醫學部</p></div>
+    <div class="logo"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="1.6"/><path d="M3.5 12h4l1.6-3 2.4 6 2-4.5 1.3 1.5H20.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>急重症啟動平台</h1><p>嘉義基督教醫院 急診醫學部｜AMI・ECPR</p></div>
     <div id="ssoBox">
       <button class="btn br btn-lg btn-fw" onclick="ssoGo()">🔑 帳號中心登入（員編＋PIN）</button>
       <div class="muted" style="text-align:center;margin-top:8px">院內同仁請用這個，和其他急診程式同一組帳號</div>
@@ -261,15 +323,36 @@
 <!-- ═════════ APP ═════════ -->
 <div id="app" class="hidden">
   <div class="top-nav"><div class="nav-row">
-    <div class="brand"><div class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="1.6"/><path d="M3.5 12h4l1.6-3 2.4 6 2-4.5 1.3 1.5H20.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="nav-title">AMI 啟動系統</div><div class="nav-sub" id="navSub"></div></div></div>
+    <div class="brand"><div class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.7 0 5.7 3.9 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="1.6"/><path d="M3.5 12h4l1.6-3 2.4 6 2-4.5 1.3 1.5H20.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="nav-title">急重症啟動平台</div><div class="nav-sub" id="navSub"></div></div></div>
     <div class="chip theme-btn" onclick="themeCycle()" title="切換深色／淺色" aria-label="切換深色／淺色"><span class="themeIc"></span></div>
     <div class="chip" onclick="openMe()"><span id="meIcon"></span><span id="meName"></span></div>
   </div></div>
 
   <!-- EMT -->
   <div class="page" id="pageEMT"><div class="content">
-    <div id="emtForm">
-      <div class="emt-head"><h2>AMI 院前初篩</h2><p>點選即可，免打字｜🚑 <span id="emtUnit"></span></p></div>
+    <div id="emtType">
+      <div class="emt-head"><h2>急重症通報</h2><p>先選類型｜🚑 <span class="emtUnitTxt"></span></p></div>
+      <div class="mods">
+        <button class="mod" style="--c:#D92B2B" onclick="emtMod('AMI')"><span class="mi">❤️</span><b>胸痛 AMI</b><small>12 導程 EKG 必拍</small></button>
+        <button class="mod" style="--c:#E8720C" onclick="emtMod('ECPR')"><span class="mi">⚡</span><b>OHCA／ECPR</b><small>4 項初篩＋3 項排除</small></button>
+        <button class="mod off" style="--c:#7C3AED" disabled><span class="mi">🧠</span><b>Stroke</b><small>規劃中</small></button>
+        <button class="mod off" style="--c:#22C76E" disabled><span class="mi">🚑</span><b>Major Trauma</b><small>規劃中</small></button>
+      </div>
+      <div class="muted" style="text-align:center;margin-top:12px">送出後系統會打電話給當班急診專師；交班時報出案件碼</div>
+    </div>
+    <div id="emtFormEcpr" class="hidden">
+      <div class="link" style="text-align:left;margin:0 0 6px" onclick="emtMod(null)">← 換類型</div>
+      <div class="emt-head"><h2 style="color:#E8720C">OHCA／ECPR 院前初篩</h2><p>點選符合的條件｜🚑 <span class="emtUnitTxt"></span></p></div>
+      <div class="sec-t">① 符合條件<small>點選符合項目</small></div><div class="grid4" id="g_crit"></div>
+      <div class="sec-t">② 排除條件<small>有任一項就不通報 ECPR</small></div><div class="grid3" id="g_excl"></div>
+      <div id="ecprVerdict"></div>
+      <div class="sec-t">③ 預計到院</div><div class="grid4" id="g_eta2"></div>
+      <div id="emtHint2" class="alert al-yellow" style="margin-top:16px"><span>ℹ️</span><div>請選預計到院時間</div></div>
+      <button class="btn bo btn-lg btn-fw" id="emtSubmit2" onclick="emtSubmitEcpr()" disabled style="font-size:1.3rem;padding:20px">確認送出通報</button>
+    </div>
+    <div id="emtForm" class="hidden">
+      <div class="link" style="text-align:left;margin:0 0 6px" onclick="emtMod(null)">← 換類型</div>
+      <div class="emt-head"><h2>胸痛 AMI 院前初篩</h2><p>點選即可，免打字｜🚑 <span id="emtUnit"></span></p></div>
       <div class="sec-t">① 主要表現<small>可複選</small></div><div class="grid4" id="g_sym"></div>
       <div class="sec-t">② 發作時間</div><div class="grid3" id="g_onset"></div>
       <div class="sec-t">③ 12 導程 EKG<small>必填｜拍照時請避開病人姓名</small></div>
@@ -288,6 +371,9 @@
     <div id="taskList"></div>
     <div id="taskDetail" class="hidden"></div>
   </div></div>
+
+  <!-- 院內急救面板 -->
+  <div class="page" id="pagePanel"><div class="content" style="max-width:1440px"><div id="panelBody"></div></div></div>
 
   <!-- 追蹤 -->
   <div class="page" id="pageTrack"><div class="content"><div id="trackBody"></div></div></div>
@@ -310,7 +396,7 @@
 //  設定（部署後只要改這一行）
 // ════════════════════════════════════════
 const API = 'https://script.google.com/macros/s/AKfycbxXlgTK8lW8DUDvHXgjUetbvsi8_pnPS25czCFvXn3p8_zp9TyfqQCbjnQqaTMAj_MD/exec';
-const VERSION = 'v1.7';
+const VERSION = 'v2.2';
 const POLL_MS = 5000;
 
 const ROLES = {
@@ -329,16 +415,24 @@ const ONSET=[['lt3','< 3 小時'],['3to12','3–12 小時'],['gt12','> 12 小時
 const TX=[['o2','給氧'],['iv','建立 IV'],['med','已給藥（依救護規範）'],['mon','心電監視']];
 const ETA=[['5','5 分'],['10','10 分'],['15','15 分'],['20','20 分以上']];
 const STATUS={pending:['待 NP 判斷','t-yellow'],cv_reading:['CV 判讀中','t-purple'],activated:['已啟動導管室','t-red'],
-  in_cath:['已進導管室','t-green'],closed:['NP 結案','t-gray'],not_activated:['CV 不啟動','t-gray']};
+  in_cath:['已進導管室','t-green'],done:['已結案轉出','t-gray'],closed:['NP 結案','t-gray'],not_activated:['CV 不啟動','t-gray']};
 const CALLST={pending:'待撥',dialing:'撥號中',acked:'已確認',no_ack:'接了未按 1',no_answer:'未接',busy:'忙線',failed:'撥號失敗',canceled:'取消'};
-const CALLROLE={np:'專師',cv:'CV',tech:'技術員',nurse:'護理師'};
+const CALLROLE={np:'專師',cv:'CV',tech:'技術員一',tech2:'技術員二',nurse:'護理師'};
+const CATHR=['tech','tech2','nurse'];
+const SRC={emt:['🚑','EMT'],emt_np:['🚑','EMT 電話'],transfer:['🏥','轉院'],walkin:['🚶','自行來院']};
+function srcTxt(c,full){ const [i,l]=SRC[c.source]||['❓',c.source]; const who=(c.age?c.age+' 歲':'')+(c.sex?(c.sex==='M'?'男':'女'):'');
+  return i+' '+(c.source==='walkin'?l:l+'｜'+esc(c.unit||''))+(who?'｜'+who:'')+(full&&c.reporter?'｜'+esc(c.reporter):''); }
 const LBL=(arr,k)=>(arr.find(a=>a[0]===k)||[,k||'—'])[1];
 
 let TOKEN=null, CU=null, cases=[], selId=null, page=null, pollTimer=null, seen=null, roster=null;
 const ekgCache={};
 let AI_OFF=false; const aiKicked=new Set();
 const AIS={likely:['疑似 STEMI','t-red'],possible:['可能 STEMI','t-yellow'],unlikely:['不像 STEMI','t-green'],uncertain:['無法判定','t-gray']};
-const emt={sym:new Set(), onset:null, eta:null, ekg:null, caseId:null, case:null};
+const emt={mod:null, sym:new Set(), onset:null, eta:null, ekg:null, caseId:null, case:null, crit:new Set(), excl:new Set(), eta2:null};
+const ECRIT=[['age','18–70 歲'],['shock','可電擊'],['witnessed','目擊倒地'],['bystander','Bystander CPR']];
+const EEXCL=[['terminal','末期病人'],['bedridden','長期臥床 > 6 個月'],['dementia','嚴重失智／植物人']];
+const TX_ECPR=[['cpr','持續 CPR'],['aed','AED 電擊'],['airway','進階氣道'],['ivio','IV／IO'],['epi','Epinephrine'],['rosc','ROSC']];
+const ECPR_URL='https://cych05845-jpg.github.io/ECPR-dev/';
 
 // ════════════════════════════════════════
 //  API（同 ECPR：小資料 GET、大資料 POST text/plain）
@@ -428,7 +522,7 @@ function startApp(){
   document.getElementById('navSub').textContent=R.label+(CU.unit?'｜'+CU.unit:'');
   const nav=NAV[CU.role]||NAV._;
   document.getElementById('botNav').innerHTML=nav.map(([p,i,l])=>`<button class="ni" data-p="${p}" onclick="go('${p}')"><span class="i">${i}</span><span class="l">${l}</span></button>`).join('');
-  if(CU.role==='emt'){ buildEMT(); const saved=lsGet('ami_emt_case'); if(saved){ emt.caseId=saved; } }
+  if(CU.role==='emt'){ buildEMT(); const saved=lsGet('ami_emt_case'); emt.mod=lsGet('ami_emt_mod')||null; if(saved){ emt.caseId=saved; } else emt.mod=null; emtMod(emt.mod); }
   seen=null; go(nav[0][0]);
   clearInterval(pollTimer); pollTimer=setInterval(poll,POLL_MS);
 }
@@ -439,6 +533,7 @@ function go(p){
   if(p==='pageTrack') loadTrack();
   if(p==='pageAdmin') adminTab('acc');
   if(p==='pageEMT') renderEMT();
+  if(p==='pagePanel'){ renderPanel(); }
   poll(); window.scrollTo(0,0);
 }
 async function poll(){
@@ -446,6 +541,8 @@ async function poll(){
   if(page==='pageTask'){
     const r=await api('getCases',{scope:'active'});
     if(r.success){ cases=r.cases; checkNew(); renderTask(); }
+  } else if(page==='pagePanel'){
+    await loadPanel();
   } else if(page==='pageEMT' && emt.caseId){
     const r=await api('getCase',{caseId:emt.caseId});
     if(r.success){ emt.case=r.case; renderEMT(); }
@@ -475,7 +572,19 @@ function beep(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioCon
 // ════════════════════════════════════════
 //  EMT
 // ════════════════════════════════════════
+function emtMod(m){
+  emt.mod=m; lsSet('ami_emt_mod',m);
+  document.getElementById('emtType').classList.toggle('hidden',!!m||!!emt.caseId);
+  document.getElementById('emtForm').classList.toggle('hidden',m!=='AMI'||!!emt.caseId);
+  document.getElementById('emtFormEcpr').classList.toggle('hidden',m!=='ECPR'||!!emt.caseId);
+  window.scrollTo(0,0);
+}
 function buildEMT(){
+  document.querySelectorAll('.emtUnitTxt').forEach(e=>e.textContent=CU.unit||'未設定分隊');
+  document.getElementById('g_crit').innerHTML=ECRIT.map(([k,l])=>`<button class="sel ${emt.crit.has(k)?'on':''}" onclick="ecprPick('crit','${k}',this)">${l}</button>`).join('');
+  document.getElementById('g_excl').innerHTML=EEXCL.map(([k,l])=>`<button class="sel small exl ${emt.excl.has(k)?'on':''}" onclick="ecprPick('excl','${k}',this)">${l}</button>`).join('');
+  document.getElementById('g_eta2').innerHTML=ETA.map(([k,l])=>`<button class="sel small blue ${emt.eta2===k?'on':''}" onclick="emt.eta2='${k}';this.parentElement.querySelectorAll('.sel').forEach(b=>b.classList.remove('on'));this.classList.add('on');ecprCheck()">${l}</button>`).join('');
+  ecprCheck();
   document.getElementById('emtUnit').textContent=CU.unit||'未設定分隊';
   const mk=(id,arr,key,multi,cls)=>{ document.getElementById(id).innerHTML=arr.map(([k,l])=>`<button class="sel ${cls||''}" onclick="emtPick('${key}','${k}',${multi},this)">${l}</button>`).join(''); };
   mk('g_sym',SYM,'sym',true,''); mk('g_onset',ONSET,'onset',false,'small blue'); mk('g_eta',ETA,'eta',false,'small blue');
@@ -484,6 +593,24 @@ function emtPick(key,k,multi,btn){
   if(multi){ emt[key].has(k)?emt[key].delete(k):emt[key].add(k); btn.classList.toggle('on'); }
   else{ emt[key]=k; btn.parentElement.querySelectorAll('.sel').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); }
   emtCheck();
+}
+function ecprPick(set,k,btn){ emt[set].has(k)?emt[set].delete(k):emt[set].add(k); btn.classList.toggle('on'); ecprCheck(); }
+function ecprCheck(){
+  const n=emt.crit.size, ex=emt.excl.size>0, el=document.getElementById('ecprVerdict'); if(!el) return;
+  el.innerHTML=ex?`<div class="alert al-red" style="margin-top:14px"><span>⛔</span><div><b>有排除條件，不通報 ECPR</b><br>請依一般 OHCA 流程送醫</div></div>`
+    :n===4?`<div class="alert al-green" style="margin-top:14px"><span>✅</span><div><b>符合初篩（4/4）</b><br>送出後由 NP 評估啟動 ECMO 團隊</div></div>`
+    :n?`<div class="alert al-yellow" style="margin-top:14px"><span>⚠️</span><div><b>部分符合（${n}/4）</b><br>仍可通報，由 NP 決定</div></div>`:'';
+  const ok=!ex && !!emt.eta2;
+  document.getElementById('emtSubmit2').disabled=!ok; document.getElementById('emtHint2').classList.toggle('hidden',ok||ex);
+}
+async function emtSubmitEcpr(){
+  const b=document.getElementById('emtSubmit2'); b.disabled=true; b.innerHTML='<span class="spin"></span> 送出中…';
+  const sc={excl:[...emt.excl]}; ECRIT.forEach(([k])=>sc[k]=emt.crit.has(k));
+  const r=await api('createCase',{module:'ECPR',screen:sc,eta:emt.eta2});
+  b.innerHTML='確認送出通報';
+  if(!r.success){ b.disabled=false; toast(r.message,'err'); return; }
+  emt.caseId=r.caseId; emt.case=r.case; lsSet('ami_emt_case',r.caseId);
+  toast(r.merged?'已併入 '+r.caseId:'通報已送出 '+r.caseId,'ok'); renderEMT();
 }
 function emtCheck(){
   const ok=!!emt.ekg && emt.sym.size>0 && !!emt.eta;
@@ -500,23 +627,37 @@ async function emtSubmit(){
 }
 function renderEMT(){
   const sent=!!emt.caseId;
-  document.getElementById('emtForm').classList.toggle('hidden',sent);
+  emtMod(sent?emt.mod:emt.mod);
   const el=document.getElementById('emtSent'); el.classList.toggle('hidden',!sent);
   if(!sent) return;
   const c=emt.case;
   if(!c){ el.innerHTML=`<div class="card muted">讀取案件中…</div>`; return; }
-  el.innerHTML=`<div style="background:rgba(26,158,92,.14);border:2px solid rgba(26,158,92,.5);border-radius:14px;padding:20px;text-align:center;margin:8px 0 14px">
-      <div style="font-size:2.2rem">✅</div><div style="font-size:1.3rem;font-weight:900;color:var(--green-light)">通報已送出</div>
-      <div class="cid" style="font-size:1.25rem;margin-top:6px">${esc(c.CaseID)}</div><div class="muted" style="margin-top:6px">交班時請報出案件碼</div></div>
-    ${emtQualityHtml(c)}
+  const canArrive=!c.arrivalTime && !['closed','not_activated','done'].includes(c.status);
+  el.innerHTML=`<div style="background:rgba(26,158,92,.14);border:2px solid rgba(26,158,92,.5);border-radius:14px;padding:18px;text-align:center;margin:8px 0 14px">
+      <div style="font-size:1.2rem;font-weight:900;color:var(--green-light)">✅ 通報已送出</div>
+      <div class="cid" style="font-size:2rem;margin-top:6px;letter-spacing:.04em">${esc(c.CaseID)}</div>
+      <div class="qrbox" id="emtQr"></div>
+      <div class="muted" style="margin-top:6px">到院交班：給院內掃 QR，或報出案件碼</div></div>
+    ${canArrive?`<button class="btn bg btn-lg btn-fw" style="font-size:1.25rem;padding:18px;margin-bottom:12px" onclick="emtArrive()">🏁 抵達急診（按下＝到院時間）</button>`
+      :(c.arrivalTime?`<div class="alert al-green"><span>🏁</span><div>已抵達急診 ${hm(c.arrivalTime)}${c.bed?'｜床號 '+esc(c.bed):''}</div></div>`:'')}
+    ${c.module==='ECPR'?'':emtQualityHtml(c)}
     <div class="card"><div class="card-hd"><div class="card-ico" style="background:rgba(26,107,181,.18)">🩹</div><div><div class="card-title">院前處置（途中隨時點）</div><div class="card-sub">點一下＝完成並記下時間，自動傳到院內；再點取消</div></div></div>
-      <div class="grid4">${TX.map(([k,l])=>{ const x=(c.tx||[]).find(y=>y.k===k); return `<button class="sel small blue ${x?'on':''}" onclick="emtTx('${k}','${l}')">${l}${x?`<span style="font-size:.8rem;margin-top:4px">✓ ${hm(x.t)}</span>`:''}</button>`; }).join('')}</div></div>
+      <div class="grid4">${(c.module==='ECPR'?TX_ECPR:TX).map(([k,l])=>{ const x=(c.tx||[]).find(y=>y.k===k); return `<button class="sel small blue ${x?'on':''}" onclick="emtTx('${k}','${l}')">${l}${x?`<span style="font-size:.8rem;margin-top:4px">✓ ${hm(x.t)}</span>`:''}</button>`; }).join('')}</div></div>
     <div class="card"><div class="card-title" style="margin-bottom:8px">院內處理進度 ${statusTag(c)}</div>${pipelineHtml(c)}</div>
-    <div class="act"><button class="btn bgh" onclick="pickEkg('more')">📷 同一病人再傳 EKG</button><button class="btn bgh" onclick="emtReset()">🔄 新案件</button></div>`;
+    <div class="act">${c.module==='ECPR'?'':`<button class="btn bgh" onclick="pickEkg('more')">📷 同一病人再傳 EKG</button>`}<button class="btn bgh" onclick="emtReset()">🔄 新案件</button></div>`;
+  drawQr('emtQr',c.CaseID);
 }
+function drawQr(elId,text){
+  const el=document.getElementById(elId); if(!el) return;
+  if(el.dataset.qr===text) return; el.dataset.qr=text; el.innerHTML='';
+  if(typeof qrcode==='undefined'){ el.style.display='none'; return; }
+  try{ const q=qrcode(0,'M'); q.addData(text); q.make(); el.innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:false}); }catch(e){ el.style.display='none'; }
+}
+function emtArrive(){ confirmBox('已抵達急診？','按下即記錄到院時間（Door time），院內會接著補床號。',async()=>{ const r=await api('emtArrive',{caseId:emt.caseId}); if(!r.success){ toast(r.message,'err'); return; } closeModal(); emt.case=r.case; toast('已記錄抵達 '+hm(r.case.arrivalTime),'ok'); renderEMT(); }); }
 async function emtTx(k,l){ const r=await api('addTx',{caseId:emt.caseId,k,label:l}); if(r.success){ emt.case=r.case; renderEMT(); } else toast(r.message,'err'); }
 function emtReset(){
   emt.sym.clear(); emt.onset=null; emt.eta=null; emt.ekg=null; emt.caseId=null; emt.case=null; lsSet('ami_emt_case',null);
+  emt.crit.clear(); emt.excl.clear(); emt.eta2=null; emt.mod=null;
   buildEMT(); const b=document.getElementById('ekgBtn'); b.classList.remove('done'); b.textContent='📷 拍照上傳 EKG';
   document.getElementById('ekgPrev').classList.add('hidden'); emtCheck(); renderEMT();
 }
@@ -529,6 +670,12 @@ function pickEkg(mode){ pickMode=mode; const f=document.getElementById('fileIn')
 document.getElementById('fileIn').addEventListener('change',async e=>{
   const file=e.target.files[0]; if(!file) return;
   let data; try{ data=await compressImage(file); }catch(err){ toast('圖片讀取失敗','err'); return; }
+  data=await maskAsk(data); if(!data) return;
+  if(pickMode==='np'){
+    npn.ekg=data; const p=document.getElementById('npEkgPrev'); if(p){ p.src=data; p.classList.remove('hidden'); }
+    const b=document.getElementById('npEkgBtn'); if(b){ b.classList.add('done'); b.textContent='✅ EKG 已選（點此重拍）'; }
+    return;
+  }
   if(pickMode==='emt'){
     emt.ekg=data; const p=document.getElementById('ekgPrev'); p.src=data; p.classList.remove('hidden');
     const b=document.getElementById('ekgBtn'); b.classList.add('done'); b.textContent='✅ EKG 已拍（點此重拍）'; emtCheck();
@@ -541,6 +688,24 @@ document.getElementById('fileIn').addEventListener('change',async e=>{
     if(pickMode==='more'){ emt.case=r.case; renderEMT(); } else poll();
   }
 });
+// ── 遮住表頭：EKG 上方常印有病人姓名／號碼。拖拉調整遮蔽高度（記在本機）。用獨立的上層視窗，不影響底下的建案表單 ──
+function maskAsk(data){
+  return new Promise(res=>{
+    const sv=lsGet('ami_mask_pct'); let pct=sv===null?22:Number(sv); if(!(pct>=0&&pct<=50)) pct=22;
+    const ov=document.createElement('div'); ov.className='ov on'; ov.style.zIndex='1500'; ov.id='ovMask';
+    ov.innerHTML=`<div class="mbox"><h3>遮住表頭</h3><p class="muted" style="margin-bottom:8px">黑色區塊會蓋掉 EKG 上方的病人姓名、號碼。拖拉調整，確認心電圖波形沒被蓋到。</p>
+      <div style="position:relative;border-radius:8px;overflow:hidden;background:#fff"><img src="${data}" style="width:100%;display:block" alt="EKG"><div class="mskBar" style="position:absolute;left:0;right:0;top:0;height:${pct}%;background:#000;opacity:.92"></div></div>
+      <div class="fg" style="margin-top:10px"><label>遮蔽高度：<b class="mskV">${pct?pct+'%':'不遮'}</b></label><input type="range" min="0" max="50" step="1" value="${pct}" style="width:100%"></div>
+      <div class="act"><button class="btn bgh" data-a="no">重拍</button><button class="btn bg" data-a="ok">確定使用</button></div></div>`;
+    document.body.appendChild(ov);
+    ov.querySelector('input[type=range]').addEventListener('input',e=>{ pct=Number(e.target.value); ov.querySelector('.mskBar').style.height=pct+'%'; ov.querySelector('.mskV').textContent=pct?pct+'%':'不遮'; });
+    ov.querySelector('[data-a=no]').onclick=()=>{ ov.remove(); res(null); };
+    ov.querySelector('[data-a=ok]').onclick=()=>{
+      const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=img.width; cv.height=img.height; const g=cv.getContext('2d');
+        g.drawImage(img,0,0); const h=Math.round(img.height*pct/100); if(h>0){ g.fillStyle='#000'; g.fillRect(0,0,img.width,h); }
+        lsSet('ami_mask_pct',String(pct)); ov.remove(); res(cv.toDataURL('image/jpeg',.8)); }; img.src=data; };
+  });
+}
 function compressImage(file,maxSide=1600,q=.78){
   return new Promise((res,rej)=>{ const img=new Image(), url=URL.createObjectURL(file);
     img.onload=()=>{ const s=Math.min(1,maxSide/Math.max(img.width,img.height)); const w=Math.round(img.width*s), h=Math.round(img.height*s);
@@ -604,18 +769,25 @@ function runTypers(){
 }
 // ── 任務管線
 function pipeSteps(c){
+  if(c.module==='ECPR'){
+    const st=(done,now,skip)=>skip?'skip':(done?'done':(now?'now':'')), closed=c.status==='closed';
+    return [['⚡','通報',st(true),c.reportTime],['🩺','NP 接手',st(!!c.npTime,c.status==='pending'),c.npTime],
+      ['🫀','ECPR 系統啟動',st(c.status==='activated'||c.status==='in_cath'||c.status==='done',false,closed),c.npTime],
+      ['🏁','到院',st(!!c.arrivalTime,c.status==='activated'&&!c.arrivalTime,closed),c.arrivalTime]];
+  }
   const cl=c.calls||[], lastAi=(c.ekg||[]).filter(e=>e.ai&&!e.ai.error).pop(), aiRun=(c.ekg||[]).some(e=>e.aiRunning);
-  const cathAck=['tech','nurse'].every(r=>cl.some(x=>x.role===r&&x.ackAt)) || (c.cathBy||[]).length>0;
-  const cathT=(c.cathBy||[])[0]?.t || (cl.filter(x=>['tech','nurse'].includes(x.role)&&x.ackAt).map(x=>x.ackAt).sort()[0]);
+  const called=CATHR.filter(r=>cl.some(x=>x.role===r));
+  const cathAck=(called.length&&called.every(r=>cl.some(x=>x.role===r&&x.ackAt))) || (c.cathBy||[]).length>0;
+  const cathT=(c.cathBy||[])[0]?.t || (cl.filter(x=>CATHR.includes(x.role)&&x.ackAt).map(x=>x.ackAt).sort()[0]);
   const closed=c.status==='closed', noAct=c.status==='not_activated';
   const st=(done,now,skip)=>skip?'skip':(done?'done':(now?'now':''));
   const S=[
-    [c.source==='emt'?'🚑':'🚶','通報',st(true),c.reportTime],
+    [(SRC[c.source]||['❓'])[0],'通報',st(true),c.reportTime],
     ['🤖',CU&&CU.role==='emt'?'品質':'AI',AI_OFF?'skip':(lastAi&&lastAi.ai.quality==='poor'?'warn':st(!!lastAi,aiRun||(!lastAi&&(c.ekg||[]).length>0))),lastAi&&lastAi.ai.t],
     ['⚡','NP',st(!!c.npTime,c.status==='pending'),c.npTime],
     ['❤️','CV',st(!!c.cvTime,c.status==='cv_reading',closed),c.cvTime],
     ['🏥','導管室',st(cathAck,c.status==='activated'&&!cathAck,closed||noAct),cathT],
-    ['🏁','到院',st(!!c.arrivalTime,['cv_reading','activated'].includes(c.status)&&!c.arrivalTime&&c.source==='emt',closed||noAct),c.arrivalTime],
+    ['🏁','到院',st(!!c.arrivalTime,['cv_reading','activated'].includes(c.status)&&!c.arrivalTime&&c.source!=='walkin',closed||noAct),c.arrivalTime],
     ['🚪','送導管室',st(!!c.cathIn,c.status==='activated'&&!!c.arrivalTime,closed||noAct),c.cathIn]
   ];
   return S;
@@ -633,7 +805,8 @@ function ringHtml(c){
   return `<div class="ringwrap" data-ringwrap="${from}"><div class="ring"><svg width="58" height="58"><circle class="bgc" cx="29" cy="29" r="24"/><circle class="fg" cx="29" cy="29" r="24" stroke-dasharray="${2*Math.PI*24}" data-ring="${from}"/></svg><div class="rt" data-ringt="${from}"></div></div><div class="muted" style="color:var(--text2)">${label}</div></div>`;
 }
 function tickRings(){
-  document.querySelectorAll('[data-due]').forEach(el=>{ const s=Math.round((new Date(el.dataset.due)-Date.now())/1000); el.textContent=s>=0?'下次 '+fmtSec(s):'逾時 '+fmtSec(-s); el.closest('.vsb')?.classList.toggle('late',s<0); });
+  document.querySelectorAll('[data-due]').forEach(el=>{ const s=Math.round((new Date(el.dataset.due)-Date.now())/1000); el.textContent=s>=0?'下次 '+fmtSec(s):'逾時 '+fmtSec(-s); el.closest('.vsb,.cyc')?.classList.toggle('late',s<0); });
+  const an=document.getElementById('apNow'); if(an) an.textContent=dt(new Date());
   const C=2*Math.PI*24;
   document.querySelectorAll('[data-ring]').forEach(el=>{ const s=(Date.now()-new Date(el.dataset.ring))/1000; el.style.strokeDashoffset=C*Math.min(1,s/120); });
   document.querySelectorAll('[data-ringt]').forEach(el=>{ const s=Math.round((Date.now()-new Date(el.dataset.ringt))/1000); const left=120-s; el.textContent=left>=0?fmtSec(left):'+'+fmtSec(-left); });
@@ -661,10 +834,25 @@ function emtQualityHtml(c){
 async function loadRoster(){ const r=await api('getRoster'); if(r.success){ roster=r; renderTaskTop(); } }
 function renderTaskTop(){
   const r=CU.role; let h='';
-  if(['np','dr','admin'].includes(r)) h+=`<button class="btn bb btn-sm" onclick="walkIn()">＋ 自行來院建案</button> `;
+  if(['np','dr','admin'].includes(r)) h+=`<button class="btn br btn-sm" onclick="npNew()">＋ 建案（轉院／EMT 電話／自行來院）</button> `;
+  if(r==='ern') h+=`<button class="btn br btn-sm" onclick="ernNew()">＋ 新增 ACS 急救紀錄（自行來院）</button> `;
+  if(['np','dr','ern','admin'].includes(r)) h+=`<div class="scanbox"><input class="inp" id="scanIn" autocomplete="off" placeholder="📷 掃描 QR／輸入案件碼後按 Enter" onkeydown="if(event.key==='Enter')scanGo()"></div>`;
   if(['cv','tech','nurse','dr'].includes(r)) h+=`<button class="btn bgh btn-sm" onclick="takeShiftAsk()">🙋 我接班</button>`;
-  if(roster){ const d=roster.onDuty; h+=`<div class="muted" style="margin-top:8px">目前值班｜專師：${esc((d.np&&d.np[0])||'—')}　CV：${esc(d.cv[0]||'—')}${d.cv[1]?'（備援 '+esc(d.cv[1])+'）':''}　技術員：${esc(d.tech[0]||'—')}　護理師：${esc(d.nurse[0]||'—')}</div>`; }
+  if(roster){ const d=roster.onDuty; h+=`<div class="muted" style="margin-top:8px">目前值班｜專師：${esc((d.np&&d.np[0])||'—')}　CV：${esc(d.cv[0]||'—')}${d.cv[1]?'（備援 '+esc(d.cv[1])+'）':''}　技術員：${esc(d.tech[0]||'—')}、${esc((d.tech2&&d.tech2[0])||'—')}　護理師：${esc(d.nurse[0]||'—')}</div>`; }
   document.getElementById('taskTop').innerHTML=h?`<div class="card" style="padding:12px 14px">${h}</div>`:'';
+}
+async function scanGo(){
+  const v=val('scanIn').toUpperCase().replace(/[^A-Z0-9-]/g,''); if(!v) return;
+  let c=cases.find(x=>x.CaseID===v);
+  if(!c){ const r=await api('getCase',{caseId:v}); if(!r.success){ toast('找不到案件 '+v,'err'); return; } c=r.case; cases.unshift(c); }
+  document.getElementById('scanIn').value='';
+  if(CU.role==='ern' && c.module!=='ECPR') openPanel(c.CaseID); else { selId=c.CaseID; renderTask(); window.scrollTo(0,0); }
+}
+function etaTxt(c){
+  if(c.arrivalTime) return '已到院 '+hm(c.arrivalTime)+(c.bed?'・'+esc(c.bed):'');
+  if(c.source==='transfer'&&!c.departTime) return '外院尚未出發';
+  if(!c.etaAt) return '';
+  const m=Math.round((new Date(c.etaAt)-Date.now())/60000); return m>0?'<b style="color:var(--yellow)">約 '+m+' 分到</b>':'<b style="color:var(--red-light)">應已到院</b>';
 }
 function renderTask(){
   const list=document.getElementById('taskList'), det=document.getElementById('taskDetail');
@@ -679,9 +867,9 @@ function renderTask(){
   }
   det.classList.add('hidden'); list.classList.remove('hidden');
   if(!cases.length){ list.innerHTML=`<div class="alert al-blue"><span>ℹ️</span><div>目前沒有進行中的案件。有新任務時，APP 開著會嗶聲提醒；值班者另會接到電話。</div></div>`; return; }
-  list.innerHTML=cases.map(c=>`<div class="case-li ${needsMe(c)?'need':''}" onclick="selId='${c.CaseID}';renderTask();window.scrollTo(0,0)">
-    <div class="r1"><span class="cid">${esc(c.CaseID)}</span>${statusTag(c)}${needsMe(c)?'<span class="tag t-red">待你處理</span>':''}${aiTag(c)}</div>
-    <div class="r2">${c.source==='emt'?'🚑 '+esc(c.unit):'🚶 自行來院'}｜${hm(c.reportTime)}｜${callSummary(c)}</div>${miniPipe(c)}</div>`).join(''); runTypers();
+  list.innerHTML=cases.map(c=>`<div class="case-li ${needsMe(c)?'need':''}" onclick="${CU.role==='ern'&&c.module!=='ECPR'?`openPanel('${c.CaseID}')`:`selId='${c.CaseID}';renderTask();window.scrollTo(0,0)`}">
+    <div class="r1"><span class="cid">${esc(c.CaseID)}</span>${c.module==='ECPR'?'<span class="tag t-yellow">⚡ ECPR</span>':''}${statusTag(c)}${needsMe(c)?'<span class="tag t-red">待你處理</span>':''}${aiTag(c)}</div>
+    <div class="r2">${srcTxt(c)}｜${hm(c.reportTime)}${etaTxt(c)?'｜'+etaTxt(c):''}｜${callSummary(c)}</div>${miniPipe(c)}</div>`).join(''); runTypers();
 }
 function callSummary(c){
   const cl=c.calls||[]; if(!cl.length) return '尚未撥號';
@@ -693,8 +881,11 @@ function detailHtml(c,withActions){
   h+=pipelineHtml(c);
   if(withActions){ h+=ringHtml(c); h+=actionsHtml(c); }
   h+=`<dl class="kv" style="margin-top:12px">
-    <dt>來源</dt><dd>${c.source==='emt'?'🚑 '+esc(c.unit)+'｜'+esc(c.reporter||''):'🚶 自行來院'}</dd>
-    ${c.source==='emt'?`<dt>預計到院</dt><dd>${c.arrivalTime?'已到院 '+hm(c.arrivalTime):(etaLeft===null?'—':(etaLeft>0?'約 '+etaLeft+' 分後':'應已到院'))}</dd>`:''}
+    <dt>類型</dt><dd>${c.module==='ECPR'?'<span class="tag t-yellow">⚡ OHCA／ECPR</span>':'<span class="tag t-red">❤️ 胸痛 AMI</span>'}</dd>
+    ${c.module==='ECPR'&&c.screen?`<dt>ECPR 初篩</dt><dd>${ECRIT.map(([k,l])=>`<span class="tag ${(c.screen.crit||[]).includes(k)?'t-green':'t-gray'}">${(c.screen.crit||[]).includes(k)?'✓':'✗'} ${l}</span>`).join('')}<b>${(c.screen.crit||[]).length}/4</b></dd>`:''}
+    <dt>來源</dt><dd>${srcTxt(c,true)}</dd>
+    ${c.source==='transfer'?`<dt>轉出醫院出發</dt><dd>${c.departTime?hm(c.departTime):'<span class="tag t-yellow">尚未出發</span>'}</dd>`:''}
+    ${c.source!=='walkin'?`<dt>預計到院</dt><dd>${c.arrivalTime?'已到院 '+hm(c.arrivalTime):(etaLeft===null?'—':(etaLeft>0?'約 '+etaLeft+' 分後':'應已到院'))}</dd>`:''}
     <dt>主要表現</dt><dd>${(c.sym||[]).map(k=>`<span class="tag t-red">${LBL(SYM,k)}</span>`).join('')||'—'}</dd>
     <dt>發作時間</dt><dd>${c.onset?LBL(ONSET,c.onset):'—'}</dd>
     <dt>院前處置</dt><dd>${(c.tx||[]).map(x=>`<span class="tag t-blue">${esc(x.label)} ${hm(x.t)}</span>`).join('')||'<span class="muted">無</span>'}</dd>
@@ -730,11 +921,21 @@ async function copyHandoff(){
 
 function actionsHtml(c){
   const r=CU.role, adm=r==='admin'; let h='';
-  if(c.status==='pending' && (['np','dr'].includes(r)||adm))
+  if(panelRoles.includes(r) && c.module!=='ECPR') h+=`<div class="act"><button class="btn bo btn-lg" onclick="openPanel('${c.CaseID}')">🩺 ${c.exportedAt?'檢視':'開啟'} ACS 急救紀錄</button></div>`;
+  if(c.source==='transfer' && !c.departTime && !c.arrivalTime && ['pending','cv_reading','activated'].includes(c.status) && (['np','dr','ern'].includes(r)||adm))
+    h+=`<div class="row-li" style="margin-top:12px"><div class="grow"><b>🏥 轉出醫院已出發</b><div class="muted">對方來電告知出發時按，預計到院會開始倒數</div></div>
+      <select class="inp" id="depEta" style="max-width:110px">${[10,15,20,30,45,60].map(m=>`<option value="${m}" ${m===20?'selected':''}>約 ${m} 分</option>`).join('')}</select><button class="btn bb" onclick="depart()">已出發</button></div>`;
+  if(c.module==='ECPR' && c.status==='pending' && (['np','dr'].includes(r)||adm))
+    h+=`<div class="act"><button class="btn bo btn-lg" onclick="ecprTake()">⚡ 接手・到 ECPR 系統啟動</button><button class="btn bgh btn-lg" onclick="npCloseAsk()">不符合，結案</button></div>`;
+  if(c.module==='ECPR' && c.status==='activated' && (['np','dr'].includes(r)||adm))
+    h+=`<div class="act"><a class="btn bgh" href="${ECPR_URL}" target="_blank" rel="noopener">開啟 ECPR 系統 ↗</a></div>`;
+  if(c.module!=='ECPR' && c.status==='pending' && (['np','dr'].includes(r)||adm))
     h+=`<div class="act"><button class="btn br btn-lg" onclick="npSend()">送 CV 判讀</button><button class="btn bgh btn-lg" onclick="npCloseAsk()">不符合，結案</button></div>`;
   if(c.status==='cv_reading' && (['cv','dr'].includes(r)||adm))
     h+=`<div class="act"><button class="btn br btn-lg" onclick="cvActAsk()">${r==='dr'?'（備援）':''}啟動導管室</button><button class="btn bgh btn-lg" onclick="cvNoAsk()">不啟動</button></div>`;
-  if(['cv_reading','activated'].includes(c.status) && !c.arrivalTime && (['np','dr','ern'].includes(r)||adm))
+  if(c.arrivalTime && !c.bed && ['pending','cv_reading','activated'].includes(c.status) && (['np','dr','ern'].includes(r)||adm))
+    h+=`<div class="row-li" style="margin-top:12px"><div class="grow"><b>EMT 已抵達 ${hm(c.arrivalTime)}</b><div class="muted">補上床號</div></div><input class="inp" id="bedIn" placeholder="床號" style="max-width:120px"><button class="btn bg" onclick="arrive()">補床號</button></div>`;
+  if(['pending','cv_reading','activated'].includes(c.status) && !c.arrivalTime && (['np','dr','ern'].includes(r)||adm))
     h+=`<div class="row-li" style="margin-top:12px"><div class="grow"><b>病人到院</b><div class="muted">EMT 報出案件碼 → 填床號（不填姓名、病歷號）</div></div><input class="inp" id="bedIn" placeholder="床號" style="max-width:120px"><button class="btn bg" onclick="arrive()">到院</button></div>`;
   if(c.status==='activated' && (['tech','nurse'].includes(r)) && !(c.cathBy||[]).some(x=>uk(x.username)===uk(CU.username)))
     h+=`<div class="act"><button class="btn bb btn-lg" onclick="cathGo()">我接手・出發</button></div>`;
@@ -762,6 +963,7 @@ async function doAct(action,data,okMsg){
   const i=cases.findIndex(x=>x.CaseID===selId); if(i>=0 && r.case){ cases[i]=Object.assign(cases[i],r.case); }
   poll(); renderTask(); return true;
 }
+function ecprTake(){ confirmBox('接手 ECPR 案件？','記錄 NP 已接手，接著開啟 ECPR 系統正式啟動 ECMO 團隊（照 ECPR 原流程）。',async()=>{ const ok=await doAct('npDecide',{decision:'send'},'已接手'); if(ok) window.open(ECPR_URL,'_blank','noopener'); }); }
 function npSend(){ confirmBox('送 CV 判讀？','系統會打電話給當班 CV 醫師。',()=>doAct('npDecide',{decision:'send'},'已送 CV 判讀，正在撥號')); }
 function npCloseAsk(){ modal(`<h3>不符合，結案</h3><p class="muted" style="margin-bottom:10px">不會通知 CV 與導管室；若之後收到新 EKG，案件會自動重新開啟。</p>
   <select class="inp" id="rsn"><option>EKG 不符合 STEMI</option><option>非心因性胸痛</option><option>其他</option></select>
@@ -773,19 +975,288 @@ function cvActAsk(){ modal(`<h3>⚡ 確認啟動導管室</h3><p class="muted" s
 function acChk(){ document.getElementById('acOk').disabled=[...document.querySelectorAll('.ac')].some(x=>!x.checked); }
 function cvNoAsk(){ modal(`<h3>判讀不啟動</h3><select class="inp" id="rsn"><option>非 STEMI</option><option>到院後再評估</option><option>其他</option></select>
   <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bg" onclick="doAct('cvDecide',{decision:'no',reason:val('rsn')},'已記錄不啟動')">確認</button></div>`); }
-function arrive(){ const bed=val('bedIn'); if(!bed){ toast('請填床號','err'); return; } doAct('arrive',{bed},'已登記到院'); }
+function depart(){ doAct('depart',{eta:Number(val('depEta'))},'已記錄出發'); }
+function arrive(){ const bed=val('bedIn'); if(!bed){ toast('請填床號','err'); return; } doAct('arrive',{bed},'已登記'); }
 function toCath(){ confirmBox('病人送入導管室？','',()=>doAct('toCath',{},'已記錄進導管室')); }
 function cathGo(){ doAct('cathGo',{},'已記錄：你接手・出發'); }
-function walkIn(){
-  modal(`<h3>自行來院建案</h3><p class="muted" style="margin-bottom:10px">檢傷 EKG 疑似 STEMI 時使用。不填姓名、病歷號。</p>
-    <div class="fg"><label>床號</label><input class="inp" id="wiBed" placeholder="例：急救 3"></div>
-    <div class="fg"><label>發作時間</label><select class="inp" id="wiOnset">${ONSET.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div>
-    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bb" onclick="walkInOk()">建立</button></div>`);
-}
-async function walkInOk(){
-  const r=await api('createCase',{sym:['chest'],onset:val('wiOnset'),bed:val('wiBed')});
+// ════════════════════════════════════════
+//  院內急救面板（ACS）：版面與色彩照「智慧化急救平台」
+//  點一下就留紀錄｜紅色＝現在要做｜完成就消除｜交班刷卡換人｜結案匯出後鎖定
+//  病歷號／Barcode／姓名只存在這台電腦的記憶體，用於匯出單，不上傳
+// ════════════════════════════════════════
+const ACS={
+  steps:[['acs','確認胸痛 ACS'],['ecg','12 lead ECG 完成'],['ecgdx','ECG 判讀'],['mon','On EKG monitor'],['insEkg','插入 EKG'],
+    ['iv','On IV N/S 500cc'],['lab','抽血 / Troponin'],['bp4','四肢血壓（剝離篩查）'],['cv','會診 CV'],['cathact','啟動心導管室'],
+    ['prep','Cath 術前準備'],['transport','準備轉送 Cath lab']],
+  recur:[['vs','生命徵象＋胸痛評估',15],['ecg2','ECG 複測（非診斷性）',15]],
+  ecgdx:['STEMI','NSTEMI／高風險','非診斷性，臨床仍懷疑'],
+  loc:['II, III, aVF｜下壁 / RCA','V1, V2｜中膈','V3, V4｜前壁 / LAD','I, aVL, V5, V6｜側壁 / LCX','V1–V6＋I, aVL｜廣泛前壁','V7–V9｜後壁','加做 V4R（排除右室梗塞）'],
+  prep:['手術衣更換','皮膚準備','告 NPO','手術同意書／說明書完成'],
+  drugs:[['ns','N/S 500cc'],['asa','Aspirin / Bokey'],['bril','Brilinta'],['tapa','TAPA'],['hep','Heparin'],['ntg','NTG'],['mor','Morphine']],
+  endo:['6.5','7.0','7.5','8.0'],
+  echo:['LVEF 正常','LVEF 降低','RWMA 區域壁運動異常','RV 擴大（疑 PE）','心包積液','主動脈根部增寬（疑剝離）','Echo 無明顯異常'],
+  special:['醫師解釋病情','聯絡家屬','社工協助','家屬到院','家屬反應','倫理／DNR'],
+  state:[['ecgup','上傳 ECG'],['labdone','抽血完成'],['callDr','通知急診醫師'],['callCv','通知 CV 群組'],['cathready','Cath lab ready'],['leave','病人離開急診']]
+};
+const OUTC=[['cath','送心導管室'],['icu','轉加護病房'],['ward','轉一般病房'],['transfer','轉院'],['death','急救無效／死亡'],['home','離院'],['other','其他']];
+let pc=null, pBusy=false;            // 目前面板案件（含 records）
+const PHI={};                         // 病歷號等：只在記憶體，不上傳
+const panelRoles=['ern','np','dr','admin'];
+function openPanel(id){ selId=id; pc=cases.find(x=>x.CaseID===id)||null; go('pagePanel'); }
+async function loadPanel(){
+  if(!selId) return;
+  const r=await api('getCase',{caseId:selId,withRecords:true});
   if(!r.success){ toast(r.message,'err'); return; }
-  closeModal(); toast('已建立 '+r.caseId+'，請補傳 EKG','ok'); selId=r.caseId; await poll(); renderTask();
+  pc=r.case; renderPanel();
+}
+function liveRecs(){ return (pc.records||[]).filter(x=>!x.del); }
+function recOf(k){ return liveRecs().filter(x=>x.k===k).sort((a,b)=>new Date(a.t)-new Date(b.t)); }
+function autoDone(k){   // AMI 已經做過的，自動算完成（不另寫紀錄）
+  const c=pc;
+  if(k==='cv' && c.npDecision==='send') return c.cvCallAt||c.npTime;
+  if(k==='cathact' && c.cvDecision==='activate') return c.cvTime;
+  if(k==='callCv' && c.cvCallAt) return c.cvCallAt;
+  if(k==='leave' && c.cathIn) return c.cathIn;
+  return null;
+}
+function stepDone(k){ const r=recOf(k); return r.length?r[r.length-1].t:autoDone(k); }
+function amiRows(){
+  const c=pc, R=[], add=(t,txt)=>{ if(t) R.push({t,txt,src:'AMI'}); };
+  add(c.reportTime,({emt:'院前通報（'+c.unit+'）',emt_np:'EMT 電話通報（'+c.unit+'）',transfer:'轉院通報（'+c.unit+'）'}[c.source]||'建案'));
+  (c.tx||[]).forEach(x=>add(x.t,'院前處置：'+x.label));
+  (c.ekg||[]).forEach((e,i)=>add(e.t,'EKG #'+(i+1)+(e.ai&&!e.ai.error?'（AI：'+({likely:'疑似 STEMI',possible:'可能 STEMI',unlikely:'不像 STEMI',uncertain:'無法判定'}[e.ai.stemi]||'')+'，僅供參考）':'')));
+  if(c.npTime) add(c.npTime,'NP 判斷：'+(c.npDecision==='send'?'送 CV 判讀':'不符合'));
+  if(c.cvTime) add(c.cvTime,'CV：'+(c.cvDecision==='activate'?'啟動心導管室':'不啟動'));
+  (c.calls||[]).filter(x=>x.ackAt&&CATHR.includes(x.role)).forEach(x=>add(x.ackAt,'導管室確認：'+(CALLROLE[x.role]||x.role)));
+  if(c.departTime&&c.source==='transfer') add(c.departTime,'轉出醫院已出發');
+  if(c.arrivalTime) add(c.arrivalTime,'病人到院'+(c.bed?'（床號 '+c.bed+'）':''));
+  return R;
+}
+function locked(){ return !!(pc&&pc.exportedAt); }
+function renderPanel(){
+  const el=document.getElementById('panelBody'); if(!el) return;
+  if(!pc){ el.innerHTML='<div class="muted">載入中…</div>'; return; }
+  const a=document.activeElement; if(a && el.contains(a) && a.tagName==='INPUT') return;   // 正在輸入時不重畫
+  const c=pc, L=locked(), dis=L?'disabled':'', ph=PHI[c.CaseID]||{};
+  const rec=c.recorder&&c.recorder.emp?c.recorder:{name:CU.displayname,emp:CU.username};
+  const undone=ACS.steps.filter(([k])=>!stepDone(k));
+  const red=new Set(undone.slice(0,2).map(x=>x[0]));
+  const now=Date.now();
+  const recurs=ACS.recur.filter(([k])=>k!=='ecg2'||recOf('ecgdx').some(x=>/非診斷/.test(x.label)));
+  let h=`<div class="acsp">
+  <div class="ap-hd"><button class="ap-back" onclick="go('pageTask')">← 返回</button><h2>ACS 急救紀錄</h2>
+    <span class="ap-chip">${c.arrivalTime?`到院 ${hm(c.arrivalTime)}｜D2B <b class="mono" data-since="${c.arrivalTime}">${since(c.arrivalTime)}</b>`:'啟動時間 / Door-to-balloon 追蹤'}</span></div>
+  ${L?`<div class="ap-lock">🔒 已結案匯出（${esc(c.outcome&&c.outcome.label||'')}｜${esc(c.exportedBy||'')} ${hm(c.exportedAt)}），紀錄已鎖定 <button onclick="showExport()">檢視匯出單</button></div>`:''}
+  <div class="ap-id">
+    <div><label>暫時案件號</label><input value="${esc(c.CaseID)}" readonly></div>
+    <div><label>病歷號</label><input id="phMrn" autocomplete="off" oninput="phiSave()" placeholder="到院後輸入" value="${esc(ph.mrn||'')}"></div>
+    <div><label>Barcode</label><input id="phBc1" autocomplete="off" oninput="phiSave()" placeholder="掃描條碼" value="${esc(ph.bc1||'')}"></div>
+    <div><label>再刷 Barcode</label><input id="phBc2" autocomplete="off" oninput="phiSave()" placeholder="再次掃描確認" value="${esc(ph.bc2||'')}"></div>
+    <div><label>姓名 / 生日</label><input id="phName" autocomplete="off" oninput="phiSave()" placeholder="可選" value="${esc(ph.name||'')}"></div>
+    <button class="ap-match ${c.matchedAt?'ok':''}" onclick="doMatch()">${c.matchedAt?'✓ 已媒合':'媒合病歷'}</button>
+  </div>
+  ${!L&&(!c.arrivalTime||!c.bed)?`<div class="ap-arr"><b>${c.arrivalTime?'🏁 EMT 已抵達 '+hm(c.arrivalTime)+'，請補床號':'🏁 病人到院'}</b>${!c.arrivalTime&&c.etaAt?`<span>預計 ${hm(c.etaAt)}</span>`:''}
+    <input id="apBed" autocomplete="off" placeholder="床號" onkeydown="if(event.key==='Enter')panelArrive()"><button onclick="panelArrive()">${c.arrivalTime?'補床號':'登記到院'}</button></div>`:''}
+  <div class="ap-rec">記錄者：<b>${esc(rec.name)}</b>（${esc(rec.emp)}）${rec.since?'｜自 '+hm(rec.since):''}
+    <span class="sp"></span><button ${dis} onclick="handoverAsk()">🔁 交班換人</button><button class="exp" onclick="${L?'showExport()':'closeAsk()'}">📄 ${L?'匯出單':'結案匯出'}</button></div>
+  <div class="ap-grid">
+    <div class="ap-col"><div class="ap-h gray">建議處置</div><div class="ap-b">`;
+  undone.forEach(([k,l])=>{ h+=`<button class="ab ${red.has(k)?'red':''}" ${dis} onclick="stepTap('${k}')">${l}</button>`; });
+  recurs.forEach(([k,l,min])=>{ const last=recOf(k).pop(); const due=last?new Date(last.t).getTime()+min*60000:now;
+    h+=`<button class="ab red cyc" ${dis} onclick="addRec('${k}','step','${l}')"><b>${l}</b><small>循環｜q${min}min${last?`｜<span data-due="${new Date(due).toISOString()}"></span>`:'｜尚未評估'}</small></button>`; });
+  const doneList=ACS.steps.filter(([k])=>stepDone(k));
+  h+=`<details class="ap-done"><summary>已完成項目（${doneList.length}）</summary>${doneList.map(([k,l])=>`<div>✓ ${l} <span class="mono">${hm(stepDone(k))}</span>${recOf(k).length?'':'<small>AMI</small>'}</div>`).join('')||'<div>尚無完成項目</div>'}</details></div></div>
+    <div class="ap-col mid"><div class="ap-time">
+        <div><label>啟動時間</label><div class="tv">${c.panelStart?dt(c.panelStart):'—'}</div></div>
+        <div><label>紀錄時間</label><div class="tv" id="apNow">${dt(new Date())}</div></div>
+        <div class="tmr mono" ${c.panelStart?`data-since="${c.panelStart}"`:''}>${c.panelStart?since(c.panelStart):'00:00'}</div>
+        <button class="start" ${c.panelStart||L?'disabled':''} onclick="panelStartGo()">${c.panelStart?'計時中':'Start'}</button></div>
+      <div class="ap-log"><div class="lr hd"><span>記錄時間</span><span>記錄內容</span><span>刪除</span></div>`;
+  const rows=[...amiRows().map(x=>({...x,id:null})),...liveRecs().map(x=>({t:x.t,txt:x.label+(x.note?'：'+x.note:''),by:x.by,id:x.id,cat:x.cat,edited:x.edited}))].sort((p,q)=>new Date(q.t)-new Date(p.t));
+  h+=rows.length?rows.map(r=>`<div class="lr ${r.src?'ami':r.cat}"><span class="mono ${r.id&&!L?'tedit':''}" ${r.id&&!L?`onclick="recTimeAsk('${r.id}')" title="點選修改時間"`:''}>${hm(r.t)}${r.edited?'*':''}</span><span>${esc(r.txt)} <small>${r.src?'AMI':esc(r.by||'')}</small></span><span>${r.id&&!L?`<button class="x" onclick="recDelAsk('${r.id}')">X</button>`:''}</span></div>`).join('')
+    :`<div class="lr"><span class="mono">--:--</span><span>ACS 面板待啟動</span><span></span></div>`;
+  const dels=(pc.records||[]).filter(x=>x.del).length;
+  h+=`</div>${dels?`<div class="ap-dels">已刪除 ${dels} 筆（保留稽核，匯出單不列入）</div>`:''}
+      <div class="ap-note"><input id="apNote" maxlength="80" placeholder="自由紀錄（勿填姓名、病歷號）" ${dis} onkeydown="if(event.key==='Enter')noteGo()"><button ${dis} onclick="noteGo()">記錄</button></div></div>
+    <div class="ap-col"><div class="ap-h orange">藥物</div><div class="ap-b">${ACS.drugs.map(([k,l])=>`<button class="dg" ${dis} onclick="addRec('${k}','drug','${l}')"><span>${l}</span><b>${recOf(k).length}</b></button>`).join('')}</div></div>
+    <div class="ap-col"><div class="ap-h gray">醫療處置</div><div class="ap-b">
+      <button class="ab" ${dis} onclick="pickAsk('endo','proc','On Endo','選擇 size',ACS.endo.map(x=>'Size '+x))">On Endo（點開選 size）${cntTag('endo')}</button>
+      <button class="ab" ${dis} onclick="addRec('ecmo','proc','啟動 ECMO')">啟動 ECMO${cntTag('ecmo')}</button>
+      <button class="ab" ${dis} onclick="pickAsk('echo','proc','Echo','選擇圖形',ACS.echo,true)">Echo（點開選擇圖形）${cntTag('echo')}</button>
+      <button class="ab" ${dis} onclick="specialAsk()">特殊紀錄（家屬・社工…）${cntTag(null,'special')}</button>
+      <div class="ap-h sub">狀態</div>
+      ${ACS.state.map(([k,l])=>{ const t=stepDone(k); return `<button class="ab st ${t?'on':''}" ${dis} onclick="stateTap('${k}','${l}')">${t?'✓ ':''}${l}${t?` <span class="mono">${hm(t)}</span>`:''}</button>`; }).join('')}
+    </div></div>
+  </div></div>`;
+  el.innerHTML=h;
+}
+function cntTag(k,cat){ const n=cat?liveRecs().filter(x=>x.cat===cat).length:recOf(k).length; return n?` <span class="cnt">${n}</span>`:''; }
+async function pAct(action,data,msg){
+  if(pBusy) return false; pBusy=true;
+  try{ const r=await api(action,Object.assign({caseId:pc.CaseID},data));
+    if(!r.success){ toast(r.message,'err'); return false; }
+    if(r.case && !r.case.records){ r.case.records=pc.records; r.case.calls=r.case.calls||pc.calls; }
+    pc=r.case; closeModal(); if(msg) toast(msg,'ok'); renderPanel(); return true;
+  } finally{ pBusy=false; }
+}
+function addRec(k,cat,label,note){ return pAct('recAdd',{k,cat,label,note:note||''},label+' ✓'); }
+function panelArrive(){ const bed=val('apBed'); if(!bed){ toast('請填床號','err'); return; } document.getElementById('apBed').blur(); pAct('arrive',{bed},pc.arrivalTime?'已補床號':'已登記到院，D2B 開始計時'); }
+function panelStartGo(){ pAct('panelStart',{},'急救面板已啟動'); }
+function stepTap(k){
+  const l=LBL(ACS.steps,k);
+  if(k==='ecgdx') return pickAsk('ecgdx','step','ECG 判讀','判讀結果',ACS.ecgdx,false,v=>{ if(v==='STEMI') setTimeout(()=>pickAsk('loc','step','STEMI 位置','導程 → 區域 → 責任血管（可略過）',ACS.loc,true),300); });
+  if(k==='prep') return multiAsk('prep','Cath 術前準備',ACS.prep);
+  if(k==='ecg' && (pc.ekg||[]).length) toast('提醒：院前 EKG 已有，到院仍需重做','ok');
+  addRec(k,'step',l);
+}
+function stateTap(k,l){
+  if(k==='ecgup') return pickEkg('task');
+  if(k==='leave') return closeAsk('cath');
+  if(stepDone(k)) return toast(l+' 已記錄；要取消請在紀錄表按 X','ok');
+  addRec(k,'state',l);
+}
+function pickAsk(k,cat,title,sub,opts,multi,after){
+  modal(`<h3>${title}</h3><p class="muted" style="margin-bottom:10px">${sub}</p><div class="pk-opts">${opts.map((o,i)=>`<button class="ab" data-i="${i}" onclick="${multi?`this.classList.toggle('sel')`:`pickOk('${k}','${cat}','${title}',${i})`}">${o}</button>`).join('')}</div>
+    ${multi?`<div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bb" onclick="pickMulti('${k}','${cat}','${title}')">記錄</button></div>`:`<div class="act"><button class="btn bgh" onclick="closeModal()">取消</button></div>`}`);
+  window._pk={opts,after};
+}
+function pickOk(k,cat,title,i){ const v=window._pk.opts[i]; addRec(k,cat,title+'：'+v).then(ok=>{ if(ok&&window._pk.after) window._pk.after(v); }); }
+function pickMulti(k,cat,title){ const v=[...document.querySelectorAll('.pk-opts .ab.sel')].map(b=>window._pk.opts[b.dataset.i]); if(!v.length){ toast('請至少選一項','err'); return; } addRec(k,cat,title+'：'+v.join('、')); }
+function multiAsk(k,title,items){
+  window._ma={k,title,items};
+  const done=recOf(k).map(x=>x.label.replace(title+'：',''));
+  modal(`<h3>${title}</h3><p class="muted" style="margin-bottom:10px">逐一勾選，每項各留一筆時間</p>${items.map((it,i)=>{ const d=done.includes(it); return `<button class="ab ${d?'st on':''}" style="width:100%;margin-bottom:6px" ${d?'disabled':''} onclick="multiTap(${i})">${d?'✓ ':''}${it}</button>`; }).join('')}<div class="act"><button class="btn bgh" onclick="closeModal()">完成</button></div>`);
+}
+async function multiTap(i){ const m=window._ma; const ok=await addRec(m.k,'step',m.title+'：'+m.items[i]); if(ok && recOf(m.k).length<m.items.length) multiAsk(m.k,m.title,m.items); }
+function specialAsk(){
+  modal(`<h3>特殊紀錄</h3><p class="muted" style="margin-bottom:10px">選一項，可加說明（勿填姓名、電話）</p><div class="pk-opts">${ACS.special.map((s,i)=>`<button class="ab" data-i="${i}" onclick="document.querySelectorAll('.pk-opts .ab').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')">${s}</button>`).join('')}</div>
+    <div class="fg" style="margin-top:8px"><input class="inp" id="spNote" maxlength="100" placeholder="說明（選填）"></div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bb" onclick="specialOk()">加入急救紀錄</button></div>`);
+}
+function specialOk(){ const b=document.querySelector('.pk-opts .ab.sel'); if(!b){ toast('請選一項','err'); return; } addRec('sp'+b.dataset.i,'special',ACS.special[b.dataset.i],val('spNote')); }
+function noteGo(){ const v=val('apNote'); if(!v) return; document.getElementById('apNote').value=''; document.getElementById('apNote').blur(); addRec('note','note',v); }
+function recDelAsk(id){ const r=(pc.records||[]).find(x=>x.id===id); confirmBox('刪除這筆紀錄？',esc(r?r.label:'')+'（會保留刪除軌跡）',()=>pAct('recDel',{id},'已刪除')); }
+function recTimeAsk(id){
+  const r=(pc.records||[]).find(x=>x.id===id); const d=new Date(r.t), p=n=>String(n).padStart(2,'0');
+  modal(`<h3>修改時間</h3><p class="muted" style="margin-bottom:10px">${esc(r.label)}｜修改會留下軌跡</p><input class="inp" id="rtT" type="time" step="60" value="${p(d.getHours())}:${p(d.getMinutes())}">
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bb" onclick="recTimeOk('${id}')">儲存</button></div>`);
+}
+function recTimeOk(id){ const r=(pc.records||[]).find(x=>x.id===id), v=val('rtT'); if(!v) return; const [H,M]=v.split(':').map(Number), t=new Date(r.t); t.setHours(H,M,0,0); if(t.getTime()>Date.now()+60000) t.setDate(t.getDate()-1); pAct('recTime',{id,t:t.toISOString()},'已修改時間'); }
+function phiSave(){ PHI[pc.CaseID]={mrn:val('phMrn'),bc1:val('phBc1'),bc2:val('phBc2'),name:val('phName')}; return PHI[pc.CaseID]; }
+function doMatch(){
+  const p=phiSave();
+  if(!p.bc1||!p.bc2){ toast('請刷兩次 Barcode','err'); return; }
+  if(p.bc1!==p.bc2){ toast('兩次 Barcode 不一致，請重刷','err'); return; }
+  if(!p.mrn) PHI[pc.CaseID].mrn=p.bc1;
+  if(pc.matchedAt){ toast('已媒合（本機已更新病歷號）','ok'); return; }
+  pAct('matchDone',{},'病歷媒合完成（病歷號只留在這台電腦，不上傳）');
+}
+// ── 交班：跳摘要 → 刷卡／輸入員編 → 換人 ──
+function handSummary(){
+  const lr=liveRecs(), drugs=ACS.drugs.map(([k,l])=>[l,recOf(k)]).filter(x=>x[1].length);
+  const todo=ACS.steps.filter(([k])=>!stepDone(k)).map(x=>x[1]);
+  const vs=recOf('vs').pop();
+  return {drugs,todo,vs,special:lr.filter(x=>x.cat==='special'),proc:lr.filter(x=>x.cat==='proc')};
+}
+function handoverAsk(){
+  const s=handSummary();
+  const txt=`已給藥：${s.drugs.map(([l,a])=>l+'×'+a.length+'（'+a.map(x=>hm(x.t)).join('、')+'）').join('；')||'無'}\n處置：${s.proc.map(x=>x.label+' '+hm(x.t)).join('、')||'無'}\n特殊：${s.special.map(x=>x.label+(x.note?'('+x.note+')':'')).join('、')||'無'}\n未完成：${s.todo.join('、')||'無'}\n最後評估：${s.vs?hm(s.vs.t):'尚未'}`;
+  modal(`<h3>🔁 交班</h3><div class="ap-sum">${esc(txt).replace(/\n/g,'<br>')}</div>
+    <div class="fg" style="margin-top:12px"><label>接班者：刷卡或輸入員編後按 Enter</label><input class="inp" id="hoEmp" autocomplete="off" inputmode="numeric" placeholder="刷卡／員編" onkeydown="if(event.key==='Enter')handoverOk()"></div>
+    <div class="fg"><label>姓名（帳號中心查不到時才需要）</label><input class="inp" id="hoName" maxlength="20"></div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bb" onclick="handoverOk()">確認交班</button></div>`);
+  window._hoTxt=txt; setTimeout(()=>{ const e=document.getElementById('hoEmp'); if(e) e.focus(); },60);
+}
+function handoverOk(){ const emp=val('hoEmp'); if(!emp){ toast('請刷卡或輸入員編','err'); return; } pAct('setRecorder',{emp,name:val('hoName'),summary:window._hoTxt},'交班完成，記錄者已換人'); }
+// ── 結案匯出 ──
+function closeAsk(pre){
+  phiSave();
+  const todo=ACS.steps.filter(([k])=>!stepDone(k)).map(x=>x[1]);
+  modal(`<h3>📄 結案匯出</h3><p class="muted" style="margin-bottom:10px">匯出後紀錄鎖定，不能再刪改。${todo.length?'<br>⚠ 尚未完成：'+todo.join('、'):''}</p>
+    <div class="fg"><label>轉歸</label><select class="inp" id="ocK">${OUTC.map(([k,l])=>`<option value="${k}" ${k===(pre||'')?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="fg"><label>備註（選填）</label><input class="inp" id="ocN" maxlength="100"></div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn br" onclick="closeOk()">確認匯出</button></div>`);
+}
+async function closeOk(){ const ok=await pAct('closeOut',{k:val('ocK'),note:val('ocN')},'已結案匯出'); if(ok) showExport(); }
+function exportData(){
+  const c=pc, lr=liveRecs(), ph=PHI[c.CaseID]||{};
+  const drugs=ACS.drugs.map(([k,l])=>[l,recOf(k)]).filter(x=>x[1].length);
+  const nonDrug=lr.filter(x=>['step','proc','state'].includes(x.cat)).sort((a,b)=>new Date(a.t)-new Date(b.t));
+  const special=lr.filter(x=>x.cat==='special'||x.cat==='note').sort((a,b)=>new Date(a.t)-new Date(b.t));
+  const rows=[...amiRows().map(x=>({t:x.t,txt:x.txt,by:'AMI'})),...lr.map(x=>({t:x.t,txt:x.label+(x.note?'：'+x.note:''),by:x.by+(x.emp?'（'+x.emp+'）':'')}))].sort((a,b)=>new Date(a.t)-new Date(b.t));
+  const staff={}; lr.forEach(x=>{ const k=x.emp||x.by; const s=staff[k]||(staff[k]={name:x.by,emp:x.emp,n:0,first:x.t,last:x.t}); s.n++; if(x.t<s.first)s.first=x.t; if(x.t>s.last)s.last=x.t; });
+  (c.handovers||[]).forEach(hv=>{ [[hv.from,hv.fromEmp],[hv.to,hv.toEmp]].forEach(([n,e])=>{ const k=e||n; if(!staff[k]) staff[k]={name:n,emp:e,n:0,first:hv.t,last:hv.t}; }); });
+  const procItems=lr.filter(x=>x.cat==='proc');
+  return {c,ph,drugs,nonDrug,special,rows,staff:Object.values(staff),procItems,dx:recOf('ecgdx').map(x=>x.label.replace('ECG 判讀：','')).pop()||'—',loc:recOf('loc').map(x=>x.label.replace('STEMI 位置：','')).pop()||''};
+}
+function exportHtml(){
+  const E=exportData(), c=E.c, T=t=>t?new Date(t).toLocaleString('zh-TW',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+  const tbl=(hd,rows)=>`<table><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${hd.length}">無</td></tr>`}</table>`;
+  return `<div class="exdoc"><h1>ACS 急救紀錄｜結案匯出</h1>
+  <div class="exmeta"><span>案件碼 <b>${esc(c.CaseID)}</b></span><span>病歷號 <b>${esc(E.ph.mrn||'（未輸入）')}</b></span><span>姓名 ${esc(E.ph.name||'—')}</span>
+   <span>來源 ${esc(srcTxt(c).replace(/<[^>]+>/g,''))}</span><span>到院 ${T(c.arrivalTime)}</span><span>ECG 判讀 ${esc(E.dx)}${E.loc?'（'+esc(E.loc)+'）':''}</span>
+   <span>轉歸 <b>${esc(c.outcome&&c.outcome.label||'—')}</b>${c.outcome&&c.outcome.note?'（'+esc(c.outcome.note)+'）':''}</span><span>匯出 ${T(c.exportedAt)}｜${esc(c.exportedBy||'')}</span></div>
+  <h2>一、交班摘要</h2>
+  <h3>藥物</h3>${tbl(['藥物','次數','時間'],E.drugs.map(([l,a])=>[esc(l),a.length,a.map(x=>hm(x.t)).join('、')]))}
+  <h3>非藥物處置</h3>${tbl(['時間','項目'],E.nonDrug.map(x=>[hm(x.t),esc(x.label)]))}
+  <h3>特殊紀錄（社工・家屬・倫理）</h3>${tbl(['時間','項目','說明'],E.special.map(x=>[hm(x.t),esc(x.label),esc(x.note||'')]))}
+  ${(c.handovers||[]).length?`<h3>交班紀錄</h3>${tbl(['時間','交班','接班'],(c.handovers||[]).map(x=>[hm(x.t),esc(x.from),esc(x.to)]))}`:''}
+  <h2>二、過程紀錄</h2>${tbl(['時間','內容','記錄者'],E.rows.map(x=>[T(x.t),esc(x.txt),esc(x.by)]))}
+  <h3>急救人員</h3>${tbl(['姓名','員編','紀錄筆數','時間'],E.staff.map(s=>[esc(s.name),esc(s.emp||''),s.n,hm(s.first)+'–'+hm(s.last)]))}
+  <h2>三、醫囑補單與計價用物</h2>
+  <h3>醫囑補單清單（先執行後補單，請醫師於 HIS 補開）</h3>${tbl(['項目','次數','時間'],[...E.drugs.map(([l,a])=>[esc(l),a.length,a.map(x=>hm(x.t)).join('、')]),...E.procItems.map(x=>[esc(x.label),1,hm(x.t)])])}
+  <h3>計價用物清單（請書記核對）</h3>${tbl(['品項','數量'],[...E.drugs.map(([l,a])=>[esc(l),a.length]),...E.procItems.map(x=>[esc(x.label),1])])}
+  <p class="exfoot">本單由急重症啟動平台產生。病歷號僅在本機輸入用於列印，未上傳保存。藥物與處置以 HIS 正式醫囑為準。</p></div>`;
+}
+const EX_CSS=`body{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;color:#111;margin:18px}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:18px 0 6px;border-left:5px solid #c62828;padding-left:8px}h3{font-size:14px;margin:12px 0 4px;color:#333}
+ .exmeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:8px;border:1px solid #ccc;border-radius:6px}table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eee}.exfoot{font-size:11px;color:#666;margin-top:14px}@media print{body{margin:8mm}h2{break-after:avoid}}`;
+function showExport(){
+  phiSave();
+  modal(`<div class="exd">${exportHtml()}</div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">關閉</button><button class="btn bgh" onclick="exportCopy()">複製文字</button><button class="btn bb" onclick="exportPrint()">列印 / 存 PDF</button></div>`,true);
+}
+function exportPrint(){ const w=window.open('','_blank'); if(!w){ toast('請允許彈出視窗','err'); return; } w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(pc.CaseID)} ACS 急救紀錄</title><style>${EX_CSS}</style></head><body>${exportHtml()}</body></html>`); w.document.close(); w.focus(); setTimeout(()=>w.print(),300); }
+async function exportCopy(){ const d=document.createElement('div'); d.innerHTML=exportHtml(); const t=[...d.querySelectorAll('h1,h2,h3,.exmeta span,tr,.exfoot')].map(e=>e.tagName==='TR'?[...e.children].map(x=>x.textContent).join('\t'):e.textContent).join('\n');
+  try{ await navigator.clipboard.writeText(t); toast('已複製，可貼到 NIS／病歷','ok'); }catch(e){ toast('無法複製，請用列印','err'); } }
+function ernNew(){
+  modal(`<h3>＋ 新增 ACS 急救紀錄</h3><p class="muted" style="margin-bottom:10px">自行來院胸痛使用（AMI 院前通報的病人會自動出現在清單）。不填姓名、病歷號。</p>
+    <div class="fg"><label>床號</label><input class="inp" id="enBed" placeholder="例：急救 2"></div>
+    <div class="g2"><div class="fg"><label>年齡</label><input class="inp" id="enAge" type="number" inputmode="numeric"></div><div class="fg"><label>性別</label><select class="inp" id="enSex"><option value="">—</option><option value="M">男</option><option value="F">女</option></select></div></div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn br" onclick="ernNewOk()">建立並開啟面板</button></div>`);
+}
+async function ernNewOk(){ const r=await api('createCase',{source:'walkin',bed:val('enBed'),age:val('enAge'),sex:val('enSex'),sym:['chest']}); if(!r.success){ toast(r.message,'err'); return; } closeModal(); await poll(); openPanel(r.caseId); }
+
+// ── NP 建案：轉院／EMT 電話通報／自行來院。建案即送 CV ──
+const npn={src:'transfer',sex:'',sym:new Set(['chest']),ekg:null};
+function npNew(){
+  npn.src='transfer'; npn.sex=''; npn.sym=new Set(['chest']); npn.ekg=null;
+  const origins=[...new Set(cases.filter(c=>c.source==='transfer').map(c=>c.unit).filter(Boolean))];
+  modal(`<h3>＋ 建案並送 CV</h3><p class="muted" style="margin-bottom:10px">建好就打電話給 CV 判讀。不填姓名、病歷號。</p>
+    <div class="tabs" id="npSrc">${[['transfer','🏥 轉院'],['emt_np','🚑 EMT 電話'],['walkin','🚶 自行來院']].map(([k,l])=>`<button class="tab ${k==='transfer'?'on':''}" data-k="${k}" onclick="npSrc('${k}')">${l}</button>`).join('')}</div>
+    <div class="fg" id="npOriginW"><label>轉出醫院</label><input class="inp" id="npOrigin" list="npOrgList" placeholder="例：嘉榮醫院"><datalist id="npOrgList">${origins.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></div>
+    <div class="fg hidden" id="npUnitW"><label>分隊</label><input class="inp" id="npUnit" placeholder="例：第一分隊"></div>
+    <div class="fg hidden" id="npBedW"><label>床號</label><input class="inp" id="npBed" placeholder="例：急救 3"></div>
+    <div class="g2"><div class="fg"><label>年齡</label><input class="inp" id="npAge" type="number" inputmode="numeric" min="0" max="120" placeholder="歲"></div>
+      <div class="fg"><label>性別</label><div class="tabs" style="margin:0" id="npSex"><button class="tab" data-k="M" onclick="npSex('M')">男</button><button class="tab" data-k="F" onclick="npSex('F')">女</button></div></div></div>
+    <div class="fg" id="npEtaW"><label>預計到院</label><select class="inp" id="npEta"><option value="">尚未出發</option>${[5,10,15,20,30,45,60].map(m=>`<option value="${m}">約 ${m} 分（已出發）</option>`).join('')}</select></div>
+    <div class="fg"><label>12 導程 EKG（必填）</label><button class="ekg-up" id="npEkgBtn" style="min-height:64px;font-size:1rem" onclick="pickEkg('np')">📷 拍照／選圖</button><img id="npEkgPrev" class="ekg-prev hidden" alt="EKG"></div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn br" id="npOk" onclick="npNewOk()">建案並送 CV</button></div>`);
+}
+function npSrc(k){ npn.src=k; document.querySelectorAll('#npSrc .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.getElementById('npOriginW').classList.toggle('hidden',k!=='transfer'); document.getElementById('npUnitW').classList.toggle('hidden',k!=='emt_np');
+  document.getElementById('npBedW').classList.toggle('hidden',k!=='walkin'); document.getElementById('npEtaW').classList.toggle('hidden',k==='walkin');
+  const e=document.getElementById('npEta'); e.options[0].textContent=k==='transfer'?'尚未出發':'未知'; }
+function npSex(k){ npn.sex=npn.sex===k?'':k; document.querySelectorAll('#npSex .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===npn.sex)); }
+async function npNewOk(){
+  if(!npn.ekg){ toast('請先拍 EKG','err'); return; }
+  const b=document.getElementById('npOk'); b.disabled=true; b.innerHTML='<span class="spin"></span>';
+  const d={source:npn.src,sym:[...npn.sym],ekg:npn.ekg,age:val('npAge'),sex:npn.sex};
+  if(npn.src==='transfer') d.origin=val('npOrigin'); if(npn.src==='emt_np') d.unit=val('npUnit'); if(npn.src==='walkin') d.bed=val('npBed');
+  if(npn.src!=='walkin' && val('npEta')) d.eta=val('npEta');
+  const r=await api('createCase',d);
+  b.disabled=false; b.textContent='建案並送 CV';
+  if(!r.success){ toast(r.message,'err'); return; }
+  closeModal(); toast('已建立 '+r.caseId+'，正在打給 CV','ok'); selId=r.caseId; aiKick(r.caseId,0); await poll(); renderTask();
 }
 function takeShiftAsk(){
   const roles=CU.role==='dr'?[['cv','CV（備援）'],['np','專師（備援）']]:[[CU.role,ROLES[CU.role].label]];
@@ -813,13 +1284,13 @@ function renderTrack(){
   document.getElementById('trackBody').innerHTML=`<div class="card"><div class="card-hd"><div class="card-ico" style="background:rgba(245,166,35,.15)">🗂</div><div><div class="card-title">案件追蹤</div><div class="card-sub">共 ${trackCases.length} 案</div></div></div>
     <div class="act" style="margin-top:0"><select class="inp" style="max-width:150px" onchange="trackDays=Number(this.value);loadTrack()">${[1,7,31,90].map(d=>`<option value="${d}" ${d===trackDays?'selected':''}>近 ${d} 天</option>`).join('')}</select>
     ${canExport?'<button class="btn bgh" onclick="exportCsv()">⬇ 匯出查檢表 CSV</button>':''}</div></div>`+
-    (trackCases.map(c=>`<div class="case-li" onclick="trackSel='${c.CaseID}';renderTrack();window.scrollTo(0,0)"><div class="r1"><span class="cid">${esc(c.CaseID)}</span>${statusTag(c)}</div><div class="r2">${c.source==='emt'?'🚑 '+esc(c.unit):'🚶 自行來院'}｜${dt(c.reportTime)}｜${callSummary(c)}</div></div>`).join('')||'<div class="muted">此期間沒有案件</div>');
+    (trackCases.map(c=>`<div class="case-li" onclick="trackSel='${c.CaseID}';renderTrack();window.scrollTo(0,0)"><div class="r1"><span class="cid">${esc(c.CaseID)}</span>${statusTag(c)}</div><div class="r2">${srcTxt(c)}｜${dt(c.reportTime)}｜${callSummary(c)}</div></div>`).join('')||'<div class="muted">此期間沒有案件</div>');
 }
 function metricsHtml(c){
   const cl=c.calls||[], s=(a,b)=>(a&&b)?fmtSec(Math.round((new Date(b)-new Date(a))/1000)):'—';
-  const acks=['tech','nurse'].map(r=>cl.filter(x=>x.role===r&&x.ackAt).map(x=>new Date(x.ackAt).getTime())).map(a=>a.length?Math.min(...a):null);
-  const allAck=acks.every(x=>x)?new Date(Math.max(...acks)).toISOString():null;
-  const M=[['通報 → NP 處理',s(c.reportTime,c.npTime)],['CV 來電 → 判讀',s(c.cvCallAt,c.cvTime)],
+  const acks=CATHR.filter(r=>cl.some(x=>x.role===r)).map(r=>cl.filter(x=>x.role===r&&x.ackAt).map(x=>new Date(x.ackAt).getTime())).map(a=>a.length?Math.min(...a):null);
+  const allAck=acks.length&&acks.every(x=>x)?new Date(Math.max(...acks)).toISOString():null;
+  const M=[['通報 → NP 處理',s(c.reportTime,c.npTime)],['EKG → CV 決定',s(c.reportTime,c.cvTime)],['CV 來電 → 判讀',s(c.cvCallAt,c.cvTime)],
     ['啟動 → 導管室全員確認',c.cvDecision==='activate'?s(c.cvTime,allAck):'—'],['到院 → 進導管室',s(c.arrivalTime,c.cathIn)],
     ['電話通數',cl.reduce((n,x)=>n+x.attempts,0)+' 通'],['升級備援',cl.some(x=>x.level>=1)?'是':'否']];
   return `<div class="card"><div class="card-title" style="margin-bottom:10px">本案指標</div><div class="mgrid">${M.map(([l,v])=>`<div class="metric"><div class="l">${l}</div><div class="v mono">${v}</div></div>`).join('')}</div></div>`;
@@ -846,10 +1317,10 @@ async function adminTab(t){
         ${a.role==='admin'?'':`<button class="btn btn-sm ${a.approved?'bgh':'bg'}" onclick="setAcc('${esc(a.username)}',{approved:${!a.approved}})">${a.approved?'停用':'核准'}</button>`}</div>`).join('');
   } else {
     const r=await api('getRoster'); if(!r.success){ el.innerHTML=`<div class="alert al-red">${esc(r.message)}</div>`; return; }
-    const d=r.onDuty, RL={np:'急診專師',cv:'CV',tech:'技術員',nurse:'護理師'};
-    el.innerHTML=`<div class="card"><div class="card-title" style="margin-bottom:8px">此刻值班</div>${['np','cv','tech','nurse'].map(k=>`<div class="row-li"><div class="grow"><b>${RL[k]}</b></div>主要：${esc(d[k][0]||'—')}　備援：${esc(d[k][1]||'—')}</div>`).join('')}</div>
+    const d=r.onDuty, RL={np:'急診專師',cv:'CV',tech:'技術員一',tech2:'技術員二',nurse:'護理師'};
+    el.innerHTML=`<div class="card"><div class="card-title" style="margin-bottom:8px">此刻值班</div>${['np','cv','tech','tech2','nurse'].map(k=>`<div class="row-li"><div class="grow"><b>${RL[k]}</b></div>主要：${esc(d[k][0]||'—')}　備援：${esc(d[k][1]||'—')}</div>`).join('')}</div>
       <div class="card"><div class="card-title" style="margin-bottom:10px">新增班表</div>
-        <div class="g2"><div class="fg"><label>崗位</label><select class="inp" id="rRole"><option value="np">急診專師</option><option value="cv">CV</option><option value="tech">技術員</option><option value="nurse">護理師</option></select></div>
+        <div class="g2"><div class="fg"><label>崗位</label><select class="inp" id="rRole"><option value="np">急診專師</option><option value="cv">CV</option><option value="tech">技術員一</option><option value="tech2">技術員二</option><option value="nurse">護理師</option></select></div>
         <div class="fg"><label>層級</label><select class="inp" id="rLv"><option value="0">主要</option><option value="1">備援</option></select></div>
         <div class="fg"><label>姓名</label><input class="inp" id="rName"></div><div class="fg"><label>手機</label><input class="inp" id="rPhone" inputmode="tel"></div>
         <div class="fg"><label>開始（空白＝不限）</label><input class="inp" id="rStart" type="datetime-local"></div><div class="fg"><label>結束（空白＝不限）</label><input class="inp" id="rEnd" type="datetime-local"></div></div>
