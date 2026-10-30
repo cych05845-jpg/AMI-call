@@ -229,7 +229,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   .scanbox{margin-top:10px}.scanbox .inp{font-size:1rem}
   .ap-arr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e7f6f5;border:1px solid #9fd6d3;border-radius:8px;padding:8px 12px;margin-bottom:10px}
   .ap-arr input{padding:9px;border:1px solid #c9d1db;border-radius:6px;width:140px;color:#1d252c;background:#fff}.ap-arr button{background:#147c7b;color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;font-weight:700}
-  .acsp{background:#fff;color:#1d252c;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:15px}
+  .cs-card{margin-bottom:14px}.cs-hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+  .cs-id{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.3rem;color:#b45309}.cs-sub{color:#4b5563;font-size:.9rem;margin-top:4px}
+  .cs-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:800px){.cs-btns{grid-template-columns:1fr 1fr}}
+  .cs-b{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:96px;border:2px solid #c9d1db;border-radius:10px;background:#fff;color:#1d252c;font-size:1.05rem;cursor:pointer}
+  .cs-b span{color:#66717c;font-size:.9rem}.cs-b.on{background:#eaf7ef;border-color:#197a45}.cs-b.on span{color:#197a45;font-size:1.2rem;font-weight:800}
+  .cs-res{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;padding:10px;background:#f6f7f9;border:1px solid #d9dee5;border-radius:8px}
+  .cs-res label{cursor:pointer}.cs-res input[type=text],.cs-res input:not([type]){padding:8px;border:1px solid #c9d1db;border-radius:6px;width:130px;color:#1d252c;background:#fff}
+  .cs-res button{background:#2459a6;color:#fff;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;font-weight:700}
+  .acsp{color-scheme:light;background:#fff;color:#1d252c;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:15px}
   .acsp button{font-family:inherit}
   .ap-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.ap-hd h2{font-size:1.35rem;margin:0;flex:1;white-space:nowrap}
   .ap-back{border:1px solid #d9dee5;background:#f6f7f9;border-radius:8px;padding:8px 12px;cursor:pointer;color:#1d252c}
@@ -310,7 +318,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <div class="fg"><label>角色</label>
         <select class="inp" id="rgRole" onchange="regRoleChg()">
           <option value="emt">EMT</option><option value="np">急診專師</option><option value="dr">急診醫師</option>
-          <option value="cv">CV 醫師</option><option value="tech">導管室技術員</option><option value="nurse">導管室護理師</option>
+          <option value="cv">CV 醫師</option><option value="tech">導管室技術員</option><option value="nurse">導管室護理師</option><option value="cath">導管室工作站（共用）</option>
         </select></div>
       <div class="fg" id="rgUnitWrap"><label>所屬分隊（EMT 填）</label><input class="inp" id="rgUnit" placeholder="例：第一分隊"></div>
       <div class="fg"><label>手機（值班來電用；EMT 可不填）</label><input class="inp" id="rgPhone" inputmode="tel" placeholder="09xxxxxxxx"></div>
@@ -355,6 +363,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <div class="emt-head"><h2>胸痛 AMI 院前初篩</h2><p>點選即可，免打字｜🚑 <span id="emtUnit"></span></p></div>
       <div class="sec-t">① 主要表現<small>可複選</small></div><div class="grid4" id="g_sym"></div>
       <div class="sec-t">② 發作時間</div><div class="grid3" id="g_onset"></div>
+      <div class="fg" style="margin-top:8px"><label>知道確切時間就填（選填）</label><input class="inp" id="emtOnsetT" type="time" style="max-width:180px"></div>
       <div class="sec-t">③ 12 導程 EKG<small>必填｜拍照時請避開病人姓名</small></div>
       <button class="ekg-up" id="ekgBtn" onclick="pickEkg('emt')">📷 拍照上傳 EKG</button>
       <img id="ekgPrev" class="ekg-prev hidden" alt="EKG 預覽">
@@ -373,6 +382,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   </div></div>
 
   <!-- 院內急救面板 -->
+  <div class="page" id="pageCath"><div class="content" style="max-width:1200px"><div id="cathBody"></div></div></div>
   <div class="page" id="pagePanel"><div class="content" style="max-width:1440px"><div id="panelBody"></div></div></div>
 
   <!-- 追蹤 -->
@@ -396,17 +406,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 //  設定（部署後只要改這一行）
 // ════════════════════════════════════════
 const API = 'https://script.google.com/macros/s/AKfycbxXlgTK8lW8DUDvHXgjUetbvsi8_pnPS25czCFvXn3p8_zp9TyfqQCbjnQqaTMAj_MD/exec';
-const VERSION = 'v2.2';
+const VERSION = 'v2.3';
 const POLL_MS = 5000;
 
 const ROLES = {
   emt:{label:'EMT',icon:'🚑'}, np:{label:'急診專師',icon:'⚡'}, dr:{label:'急診醫師',icon:'🩺'},
-  ern:{label:'急診護理師',icon:'🛏️'},
+  ern:{label:'急診護理師',icon:'🛏️'}, cath:{label:'導管室工作站',icon:'🫀'},
   cv:{label:'CV 醫師',icon:'❤️'}, tech:{label:'導管室技術員',icon:'🏥'}, nurse:{label:'導管室護理師',icon:'💉'},
   admin:{label:'管理者',icon:'⚙️'}
 };
 const NAV = {
   emt:[['pageEMT','🚑','通報']],
+  cath:[['pageCath','🫀','導管室'],['pageTrack','🗂','追蹤']],
   admin:[['pageAdmin','⚙️','管理'],['pageTask','📋','任務'],['pageTrack','🗂','追蹤']],
   _:[['pageTask','📋','任務'],['pageTrack','🗂','追蹤']]
 };
@@ -534,6 +545,7 @@ function go(p){
   if(p==='pageAdmin') adminTab('acc');
   if(p==='pageEMT') renderEMT();
   if(p==='pagePanel'){ renderPanel(); }
+  if(p==='pageCath'){ renderCath(); }
   poll(); window.scrollTo(0,0);
 }
 async function poll(){
@@ -543,6 +555,8 @@ async function poll(){
     if(r.success){ cases=r.cases; checkNew(); renderTask(); }
   } else if(page==='pagePanel'){
     await loadPanel();
+  } else if(page==='pageCath'){
+    await loadCath();
   } else if(page==='pageEMT' && emt.caseId){
     const r=await api('getCase',{caseId:emt.caseId});
     if(r.success){ emt.case=r.case; renderEMT(); }
@@ -618,7 +632,9 @@ function emtCheck(){
 }
 async function emtSubmit(){
   const b=document.getElementById('emtSubmit'); b.disabled=true; b.innerHTML='<span class="spin"></span> 送出中…';
-  const r=await api('createCase',{sym:[...emt.sym],onset:emt.onset,eta:emt.eta,ekg:emt.ekg});
+  const ot=val('emtOnsetT'); let onsetTime=null;
+  if(ot){ const [H,M]=ot.split(':').map(Number), t=new Date(); t.setHours(H,M,0,0); if(t.getTime()>Date.now()+60000) t.setDate(t.getDate()-1); onsetTime=t.toISOString(); }
+  const r=await api('createCase',{sym:[...emt.sym],onset:emt.onset,eta:emt.eta,ekg:emt.ekg,onsetTime});
   b.innerHTML='確認送出通報';
   if(!r.success){ b.disabled=false; toast(r.message,'err'); return; }
   emt.caseId=r.caseId; emt.case=r.case; lsSet('ami_emt_case',r.caseId);
@@ -921,6 +937,9 @@ async function copyHandoff(){
 
 function actionsHtml(c){
   const r=CU.role, adm=r==='admin'; let h='';
+  if(c.cvDecision==='activate' && !c.cvArrive && ['cv','np','dr'].includes(r) && ['activated','in_cath'].includes(c.status))
+    h+=`<div class="act"><button class="btn bb btn-lg" onclick="cvArriveGo()">🚶 ${r==='cv'?'我到急診了':'CV 已到達急診'}</button></div>`;
+  if(c.cvDecision==='activate' && ['np','dr','admin','ern','cath'].includes(r)) h+=`<div class="act"><button class="btn bgh" onclick="formOpen('${c.CaseID}')">🖨 AMI 時間記錄單</button></div>`;
   if(panelRoles.includes(r) && c.module!=='ECPR') h+=`<div class="act"><button class="btn bo btn-lg" onclick="openPanel('${c.CaseID}')">🩺 ${c.exportedAt?'檢視':'開啟'} ACS 急救紀錄</button></div>`;
   if(c.source==='transfer' && !c.departTime && !c.arrivalTime && ['pending','cv_reading','activated'].includes(c.status) && (['np','dr','ern'].includes(r)||adm))
     h+=`<div class="row-li" style="margin-top:12px"><div class="grow"><b>🏥 轉出醫院已出發</b><div class="muted">對方來電告知出發時按，預計到院會開始倒數</div></div>
@@ -992,11 +1011,11 @@ const ACS={
   ecgdx:['STEMI','NSTEMI／高風險','非診斷性，臨床仍懷疑'],
   loc:['II, III, aVF｜下壁 / RCA','V1, V2｜中膈','V3, V4｜前壁 / LAD','I, aVL, V5, V6｜側壁 / LCX','V1–V6＋I, aVL｜廣泛前壁','V7–V9｜後壁','加做 V4R（排除右室梗塞）'],
   prep:['手術衣更換','皮膚準備','告 NPO','手術同意書／說明書完成'],
-  drugs:[['ns','N/S 500cc'],['asa','Aspirin / Bokey'],['bril','Brilinta'],['tapa','TAPA'],['hep','Heparin'],['ntg','NTG'],['mor','Morphine']],
+  drugs:[['ns','N/S 500cc'],['asa','Aspirin / Bokey'],['plavix','Plavix（Clopidogrel）'],['bril','Brilinta'],['tapa','TAPA'],['hep','Heparin'],['ntg','NTG'],['mor','Morphine']],
   endo:['6.5','7.0','7.5','8.0'],
   echo:['LVEF 正常','LVEF 降低','RWMA 區域壁運動異常','RV 擴大（疑 PE）','心包積液','主動脈根部增寬（疑剝離）','Echo 無明顯異常'],
   special:['醫師解釋病情','聯絡家屬','社工協助','家屬到院','家屬反應','倫理／DNR'],
-  state:[['ecgup','上傳 ECG'],['labdone','抽血完成'],['callDr','通知急診醫師'],['callCv','通知 CV 群組'],['cathready','Cath lab ready'],['leave','病人離開急診']]
+  state:[['ecgup','上傳 ECG'],['labdone','抽血完成'],['callDr','通知急診醫師'],['callCv','通知 CV 群組'],['cvArr','CV 到達急診'],['cathready','Cath lab ready'],['leave','病人離開急診']]
 };
 const OUTC=[['cath','送心導管室'],['icu','轉加護病房'],['ward','轉一般病房'],['transfer','轉院'],['death','急救無效／死亡'],['home','離院'],['other','其他']];
 let pc=null, pBusy=false;            // 目前面板案件（含 records）
@@ -1017,6 +1036,7 @@ function autoDone(k){   // AMI 已經做過的，自動算完成（不另寫紀�
   if(k==='cathact' && c.cvDecision==='activate') return c.cvTime;
   if(k==='callCv' && c.cvCallAt) return c.cvCallAt;
   if(k==='leave' && c.cathIn) return c.cathIn;
+  if(k==='cvArr' && c.cvArrive) return c.cvArrive;
   return null;
 }
 function stepDone(k){ const r=recOf(k); return r.length?r[r.length-1].t:autoDone(k); }
@@ -1057,8 +1077,8 @@ function renderPanel(){
   </div>
   ${!L&&(!c.arrivalTime||!c.bed)?`<div class="ap-arr"><b>${c.arrivalTime?'🏁 EMT 已抵達 '+hm(c.arrivalTime)+'，請補床號':'🏁 病人到院'}</b>${!c.arrivalTime&&c.etaAt?`<span>預計 ${hm(c.etaAt)}</span>`:''}
     <input id="apBed" autocomplete="off" placeholder="床號" onkeydown="if(event.key==='Enter')panelArrive()"><button onclick="panelArrive()">${c.arrivalTime?'補床號':'登記到院'}</button></div>`:''}
-  <div class="ap-rec">記錄者：<b>${esc(rec.name)}</b>（${esc(rec.emp)}）${rec.since?'｜自 '+hm(rec.since):''}
-    <span class="sp"></span><button ${dis} onclick="handoverAsk()">🔁 交班換人</button><button class="exp" onclick="${L?'showExport()':'closeAsk()'}">📄 ${L?'匯出單':'結案匯出'}</button></div>
+  <div class="ap-rec"><button onclick="onsetAsk()" ${dis}>⏱ 症狀開始 ${c.onsetTime?'<b>'+dt(c.onsetTime)+'</b>':'未填'}</button>記錄者：<b>${esc(rec.name)}</b>（${esc(rec.emp)}）${rec.since?'｜自 '+hm(rec.since):''}
+    <span class="sp"></span><button ${dis} onclick="handoverAsk()">🔁 交班換人</button><button onclick="formOpen('${c.CaseID}')">🖨 時間記錄單</button><button class="exp" onclick="${L?'showExport()':'closeAsk()'}">📄 ${L?'匯出單':'結案匯出'}</button></div>
   <div class="ap-grid">
     <div class="ap-col"><div class="ap-h gray">建議處置</div><div class="ap-b">`;
   undone.forEach(([k,l])=>{ h+=`<button class="ab ${red.has(k)?'red':''}" ${dis} onclick="stepTap('${k}')">${l}</button>`; });
@@ -1112,6 +1132,7 @@ function stepTap(k){
 function stateTap(k,l){
   if(k==='ecgup') return pickEkg('task');
   if(k==='leave') return closeAsk('cath');
+  if(k==='cvArr'){ if(stepDone(k)) return toast('已記錄 CV 到達 '+hm(stepDone(k)),'ok'); return pAct('cvArrive',{},'已記錄 CV 到達急診'); }
   if(stepDone(k)) return toast(l+' 已記錄；要取消請在紀錄表按 X','ok');
   addRec(k,'state',l);
 }
@@ -1226,6 +1247,98 @@ function ernNew(){
 }
 async function ernNewOk(){ const r=await api('createCase',{source:'walkin',bed:val('enBed'),age:val('enAge'),sex:val('enSex'),sym:['chest']}); if(!r.success){ toast(r.message,'err'); return; } closeModal(); await poll(); openPanel(r.caseId); }
 
+// ════════════════════════════════════════
+//  導管室工作站（共用平板／電腦）＋ AMI 時間記錄單（照紙本格式）
+// ════════════════════════════════════════
+const CMARK=[['arrive','Cath Room 人員到達'],['ptArrive','病人送達 Cath Room'],['wire','Wire'],['balloon','Balloon（Export）'],['out','轉出']];
+const CRES=[['ok','成功'],['fail','失敗'],['cabg','CABG'],['iabp','IABP'],['other','其他']];
+let cathCases=[];
+const cm=c=>(c.cath&&typeof c.cath==='object'&&!Array.isArray(c.cath))?c.cath:{};
+async function loadCath(){
+  const r=await api('getCases',{scope:'recent',days:2});
+  if(!r.success){ toast(r.message,'err'); return; }
+  cathCases=r.cases.filter(c=>(c.module||'AMI')==='AMI' && c.cvDecision==='activate');
+  renderCath();
+}
+function renderCath(){
+  const el=document.getElementById('cathBody'); if(!el) return;
+  const a=document.activeElement; if(a && el.contains(a) && ['INPUT','SELECT'].includes(a.tagName)) return;
+  if(!cathCases.length){ el.innerHTML=`<div class="acsp"><h2 style="margin:0 0 6px">導管室工作站</h2><div style="color:#66717c">目前沒有已啟動的 AMI 案件。CV 按下啟動後會出現在這裡，電話也會同時通知。</div></div>`; return; }
+  el.innerHTML=cathCases.map(c=>{ const m=cm(c), done=!!m.result;
+    const edLeave=c.cathIn, ready=c.status!=='activated'||false;
+    return `<div class="acsp cs-card"><div class="cs-hd"><div><span class="cs-id">${esc(c.CaseID)}</span> ${statusTag(c)}<div class="cs-sub">${srcTxt(c)}｜啟動 ${hm(c.cvTime)}｜${c.arrivalTime?'急診到院 '+hm(c.arrivalTime)+(c.bed?'・'+esc(c.bed):''):etaTxt(c).replace(/<[^>]+>/g,'')}${edLeave?'｜<b>急診已送出 '+hm(edLeave)+'</b>':''}</div></div>
+      <button class="ap-back" onclick="formOpen('${c.CaseID}')">🖨 時間記錄單</button></div>
+      <div class="cs-btns">${CMARK.map(([k,l])=>{ const t=m[k]; return `<button class="cs-b ${t?'on':''}" onclick="${t?`cathEdit('${c.CaseID}','${k}')`:`cathMark('${c.CaseID}','${k}')`}"><b>${l}</b><span class="mono">${t?hm(t):'點一下記錄'}</span></button>`; }).join('')}</div>
+      <div class="cs-res"><b>結果</b>${CRES.map(([k,l])=>`<label><input type="radio" name="res_${c.CaseID}" value="${k}" ${m.result===k?'checked':''}> ${l}</label>`).join('')}
+        <input id="rn_${c.CaseID}" placeholder="其他／備註" value="${esc(m.note||'')}"><input id="ri_${c.CaseID}" placeholder="ICU 床位" value="${esc(m.icuBed||'')}"><input id="rw_${c.CaseID}" placeholder="病房床位" value="${esc(m.wardBed||'')}">
+        <button onclick="cathRes('${c.CaseID}')">${done?'更新':'儲存'}結果</button></div></div>`; }).join('');
+}
+async function cathMark(id,k,t,del){
+  const r=await api('cathMark',Object.assign({caseId:id,k},t?{t}:{},del?{op:'del'}:{}));
+  if(!r.success){ toast(r.message,'err'); return; }
+  closeModal(); toast((CMARK.find(x=>x[0]===k)||[,k])[1]+(del?' 已取消':' ✓'),'ok');
+  const i=cathCases.findIndex(x=>x.CaseID===id); if(i>=0) cathCases[i]=Object.assign(cathCases[i],r.case); renderCath();
+}
+function cathEdit(id,k){
+  const c=cathCases.find(x=>x.CaseID===id), d=new Date(cm(c)[k]), p=n=>String(n).padStart(2,'0');
+  modal(`<h3>${(CMARK.find(x=>x[0]===k)||[,k])[1]}</h3><p class="muted" style="margin-bottom:10px">修改時間或取消（會留紀錄）</p><input class="inp" id="ceT" type="time" value="${p(d.getHours())}:${p(d.getMinutes())}">
+    <div class="act"><button class="btn bgh" onclick="cathMark('${id}','${k}',null,true)">取消此項</button><button class="btn bgh" onclick="closeModal()">返回</button><button class="btn bb" onclick="cathEditOk('${id}','${k}')">儲存</button></div>`);
+}
+function cathEditOk(id,k){ const v=val('ceT'); if(!v) return; const [H,M]=v.split(':').map(Number), t=new Date(); t.setHours(H,M,0,0); if(t.getTime()>Date.now()+60000) t.setDate(t.getDate()-1); cathMark(id,k,t.toISOString()); }
+async function cathRes(id){
+  const sel=document.querySelector(`input[name="res_${id}"]:checked`); if(!sel){ toast('請選結果','err'); return; }
+  const r=await api('cathResult',{caseId:id,result:sel.value,note:val('rn_'+id),icuBed:val('ri_'+id),wardBed:val('rw_'+id)});
+  if(!r.success){ toast(r.message,'err'); return; }
+  document.activeElement&&document.activeElement.blur(); toast('結果已儲存','ok');
+  const i=cathCases.findIndex(x=>x.CaseID===id); if(i>=0) cathCases[i]=Object.assign(cathCases[i],r.case); renderCath();
+}
+// ── AMI 時間記錄單：照紙本 14 項＋右欄區間，時間點全部從系統帶入 ──
+async function formOpen(id){
+  const r=await api('getCase',{caseId:id,withRecords:true}); if(!r.success){ toast(r.message,'err'); return; }
+  window._form=r.case; modal(`<div class="exd">${amiFormHtml(r.case)}</div><div class="act"><button class="btn bgh" onclick="closeModal()">關閉</button><button class="btn bb" onclick="formPrint()">列印 / 存 PDF</button></div>`,true);
+}
+function formPrint(){ const w=window.open('','_blank'); if(!w){ toast('請允許彈出視窗','err'); return; } w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(window._form.CaseID)} AMI 時間記錄單</title><style>${EX_CSS} .fg2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.fbox{border:1px solid #333;padding:6px 10px}</style></head><body>${amiFormHtml(window._form)}</body></html>`); w.document.close(); w.focus(); setTimeout(()=>w.print(),300); }
+function amiFormHtml(c){
+  const live=(c.records||[]).filter(x=>!x.del), first=k=>live.filter(x=>x.k===k).map(x=>x.t).sort()[0]||'';
+  const m=cm(c), ph=PHI[c.CaseID]||{};
+  const T={1:c.onsetTime,2:c.arrivalTime,3:'',4:first('ecg'),5:first('asa'),'5b':[first('plavix'),first('bril')].filter(Boolean).sort()[0]||'',
+    6:first('ecgdx')||c.npTime,7:c.cvCallAt,8:c.cvArrive,9:c.cvDecision==='activate'?c.cvTime:'',10:m.arrive,11:first('cathready'),12:m.ptArrive,13:m.wire,14:m.balloon};
+  const f=t=>t?hm(t):'', mn=(a,b)=>(T[a]&&T[b])?Math.round((new Date(T[a])-new Date(T[b]))/60000)+' 分':'—';
+  const dx=live.filter(x=>x.k==='ecgdx').map(x=>x.label.replace('ECG 判讀：','')).pop()||'';
+  const items=[[1,'AMI attack 時間'],[2,'急診檢傷時間（Door Time）'],[3,'首次醫令印出時間'],[4,'EKG 時間'],[5,'給 Aspirin＋Plavix 時間'],[6,'急診醫師判讀 EKG 時間'],[7,'心臟內科照會時間'],
+    [8,'心臟內科醫師到達 ER 時間'],[9,'聯絡 Cath Room 時間（啟動 PPCI）'],[10,'Cath Room 人員到達時間'],[11,'Cath Room 人員請急診送病人時間'],[12,'病人送達 Cath Room 時間'],[13,'Wire 時間'],[14,'Ballon（Export）時間']];
+  const val5=()=>{ const a=f(T[5]),b=f(T['5b']); return a||b?`ASA ${a||'—'}／ADP ${b||'—'}`:''; };
+  const iv=[['2-1','病人發作到急診時間',mn(2,1)],['4-2','Door to EKG',mn(4,2)],['7-4','急診醫師診斷 AMI 時間',mn(7,4)],['11-2','病人待在急診的時間',mn(11,2)],['8-7','心臟內科醫師至急診所花的時間',mn(8,7)],
+    ['9-8','心臟內科醫師解釋所花時間',mn(9,8)],['10-9','Cath Room 人員到達所花時間',mn(10,9)],['12-11','急診 Transport 病人所花時間',mn(12,11)],['14-12','Cath 至 Ballon 時間',mn(14,12)],['14-2','Door to Ballon',mn(14,2)]];
+  const box=v=>`<span style="display:inline-block;width:12px;height:12px;border:1px solid #333;margin:0 3px;vertical-align:-1px;text-align:center;line-height:11px;font-size:11px">${v?'✓':''}</span>`;
+  return `<div class="exdoc"><h1>AMI 時間記錄單 <small style="font-weight:400;font-size:12px">案件碼 ${esc(c.CaseID)}</small></h1>
+  <div class="exmeta"><span>姓名：${esc(ph.name||'＿＿＿＿')}</span><span>病歷號碼：${esc(ph.mrn||'＿＿＿＿')}</span><span>日期：${dt(c.reportTime).split(' ')[0]}</span><span>出生日期：＿＿＿＿</span>
+   <span>年齡：${esc(c.age||'＿＿')}</span><span>急診醫師：＿＿＿＿</span><span>內科醫師：${esc(c.cvBy||'＿＿＿＿')}</span><span>診斷：${esc(dx||'＿＿＿＿')}</span></div>
+  <div class="fg2" style="display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:10px">
+   <table><tr><th>項目</th><th style="width:110px">時間</th></tr>${items.map(([n,l])=>`<tr><td>${n}. ${l}</td><td class="mono"><b>${n===5?val5():(n===3?'<span style="color:#999">（HIS）</span>':f(T[n]))}</b></td></tr>`).join('')}</table>
+   <table><tr><th>區間</th><th style="width:80px">時間</th></tr>${iv.map(([k,l,v])=>`<tr><td>${k}：${l}</td><td><b>${v}</b></td></tr>`).join('')}</table></div>
+  <h3>Laboratory Data（請由 HIS 填寫）</h3><table><tr>${['Hb','Platelet','PT','APTT','Glu.PC','BUN','Creatinine','TG'].map(x=>`<th>${x}</th>`).join('')}</tr><tr>${'<td>&nbsp;</td>'.repeat(8)}</tr>
+   <tr>${['Chol.','Na','K','Cl','CK','CKMB','Troponin I','LVEF %'].map(x=>`<th>${x}</th>`).join('')}</tr><tr>${'<td>&nbsp;</td>'.repeat(8)}</tr></table>
+  <p>＊ 結果：${CRES.map(([k,l])=>box(m.result===k)+l).join('　')}${m.note?'（'+esc(m.note)+'）':''}</p>
+  <p>＊ ICU 床位：${esc(m.icuBed||'＿＿＿＿')}　　轉出時間：${f(m.out)||'＿＿＿＿'}</p><p>＊ 病房床位：${esc(m.wardBed||'＿＿＿＿')}　　出院時間：＿＿＿＿</p>
+  <p>＊ 30 天內再住院：${box()}否 ${box()}是 原因＿＿＿＿　　＊ 三個月內再發生 AMI：${box()}否 ${box()}是 日期＿＿＿＿</p>
+  <p class="exfoot">時間由急重症啟動平台自動帶入（EMT／急診急救紀錄／導管室工作站）。首次醫令、檢驗數值、出院與追蹤項目請由 HIS／個管補填。病歷號、姓名僅在本機輸入時列印，不上傳。</p></div>`;
+}
+async function exportFormCsv(){
+  toast('匯出中…'); const r=await api('exportForm',{days:Math.max(trackDays,31)});
+  if(!r.success){ toast(r.message,'err'); return; }
+  const csv='﻿'+[r.head,...r.rows].map(row=>row.map(v=>'"'+String(v===null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='AMI時間記錄_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+}
+async function cvArriveGo(){ const ok=await doAct('cvArrive',{},'已記錄到達急診'); }
+function onsetAsk(){
+  const p=n=>String(n).padStart(2,'0'), d=pc.onsetTime?new Date(pc.onsetTime):new Date();
+  modal(`<h3>症狀開始時間（AMI attack）</h3><p class="muted" style="margin-bottom:10px">家屬或病人描述的胸痛開始時間</p>
+    <div class="g2"><input class="inp" id="osD" type="date" value="${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}"><input class="inp" id="osT" type="time" value="${p(d.getHours())}:${p(d.getMinutes())}"></div>
+    <div class="act"><button class="btn bgh" onclick="closeModal()">取消</button><button class="btn bb" onclick="onsetOk()">儲存</button></div>`);
+}
+function onsetOk(){ const dd=val('osD'), tt=val('osT'); if(!dd||!tt){ toast('請填日期與時間','err'); return; } const t=new Date(dd+'T'+tt+':00'); pAct('setOnset',{t:t.toISOString()},'已記錄症狀開始時間'); }
+
 // ── NP 建案：轉院／EMT 電話通報／自行來院。建案即送 CV ──
 const npn={src:'transfer',sex:'',sym:new Set(['chest']),ekg:null};
 function npNew(){
@@ -1283,7 +1396,7 @@ function renderTrack(){
     if(c){ document.getElementById('trackBody').innerHTML=`<button class="btn bgh btn-sm" onclick="trackSel=null;renderTrack()">← 返回</button><div style="height:10px"></div>`+metricsHtml(c)+detailHtml(c,false); runTypers(); loadEkgs(c); return; } }
   document.getElementById('trackBody').innerHTML=`<div class="card"><div class="card-hd"><div class="card-ico" style="background:rgba(245,166,35,.15)">🗂</div><div><div class="card-title">案件追蹤</div><div class="card-sub">共 ${trackCases.length} 案</div></div></div>
     <div class="act" style="margin-top:0"><select class="inp" style="max-width:150px" onchange="trackDays=Number(this.value);loadTrack()">${[1,7,31,90].map(d=>`<option value="${d}" ${d===trackDays?'selected':''}>近 ${d} 天</option>`).join('')}</select>
-    ${canExport?'<button class="btn bgh" onclick="exportCsv()">⬇ 匯出查檢表 CSV</button>':''}</div></div>`+
+    ${canExport?'<button class="btn bgh" onclick="exportCsv()">⬇ 匯出查檢表 CSV</button>':''}${['np','dr','admin','cath'].includes(CU.role)?'<button class="btn bgh" onclick="exportFormCsv()">⬇ AMI 時間記錄（Excel）</button>':''}</div></div>`+
     (trackCases.map(c=>`<div class="case-li" onclick="trackSel='${c.CaseID}';renderTrack();window.scrollTo(0,0)"><div class="r1"><span class="cid">${esc(c.CaseID)}</span>${statusTag(c)}</div><div class="r2">${srcTxt(c)}｜${dt(c.reportTime)}｜${callSummary(c)}</div></div>`).join('')||'<div class="muted">此期間沒有案件</div>');
 }
 function metricsHtml(c){
