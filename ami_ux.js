@@ -1,4 +1,4 @@
-/* 急重症啟動平台 v2.7 操作穩定性修正（ami_ux.js）
+/* 急重症啟動平台 v2.7.1 操作穩定性修正（ami_ux.js）
  * 1. 急救紀錄連點兩種藥：改為排隊依序送出，不再丟掉第二筆（1.5 秒內同一顆重複點才忽略）
  * 2. 不在「任務」頁也會有新案件提醒；導管室工作站有新啟動案件會嗶聲＋震動
  * 3. 登出（或換人登入）時清除本機的病歷號、Barcode、姓名
@@ -8,6 +8,8 @@
  * 7. 修改時間跨午夜：自動取最接近原紀錄的日期（23:58 → 00:05 會存成隔天）
  * 8. ECPR 0/4 送出前要再確認
  * 9. 結案轉歸改為必選（不再預設「送心導管室」）
+ * v2.7.1：保留輸入只限同一案件（換病人不帶入前一位資料）；慢回應不會蓋掉目前案件；
+ *         送出失敗不誤顯示已記錄；不關掉正在填的視窗；清除殘留提示；登入過快時提醒仍生效
  * 移除 index.html 中載入本檔的那一行即回到 v2.6
  */
 (function () {
@@ -60,20 +62,37 @@
         else if ('value' in x) el.value = x.value;
       });
     }
-    function keep(fnName, rootIds) {
+    // 只在「同一個案件」重畫時保留；換案件一律用新案件的資料
+    function keep(fnName, rootIds, keyFn) {
       const o = window[fnName]; if (typeof o !== 'function') return;
       window[fnName] = function () {
-        const roots = rootIds.map($), saved = roots.map(snap), y = window.scrollY;
+        const k = String(keyFn() || ''), roots = rootIds.map($), y = window.scrollY;
+        const saved = roots.map(r => (r && r.dataset.uxk === k) ? snap(r) : []);
         const ret = o.apply(this, arguments);
-        roots.forEach((r, i) => restore(r, saved[i]));
-        if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+        const k2 = String(keyFn() || '');
+        roots.forEach((r, i) => { if (!r) return; if (k2 === k) restore(r, saved[i]); r.dataset.uxk = k2; });
+        if (k2 === k && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
         return ret;
       };
     }
-    keep('renderPanel', ['panelBody']);
-    keep('renderTask', ['taskDetail', 'taskList']);
-    keep('renderCath', ['cathBody']);
-    keep('renderEMT', ['emtSent']);
+    keep('renderPanel', ['panelBody'], () => pc && pc.CaseID);
+    keep('renderTask', ['taskDetail', 'taskList'], () => selId || 'list');
+    keep('renderCath', ['cathBody'], () => 'cath');
+    keep('renderEMT', ['emtSent'], () => emt.caseId);
+
+    // 慢回應不蓋掉目前案件：回來的資料不是現在開著的案件就丟掉
+    window.loadPanel = async function () {
+      const want = selId; if (!want) return;
+      const r = await api('getCase', { caseId: want, withRecords: true });
+      if (want !== selId || page !== 'pagePanel') return;
+      if (!r.success) { toast(r.message, 'err'); return; }
+      if (!r.case || r.case.CaseID !== want) return;
+      pc = r.case; renderPanel();
+    };
+
+    // 視窗代號：只關掉送出當下那個視窗，不關掉之後才打開、正在填的視窗
+    let mgen = 0; const modal0 = window.modal;
+    if (typeof modal0 === 'function') window.modal = function () { mgen++; return modal0.apply(this, arguments); };
 
     // ── 5. EMT 畫面：只有切換類型時才捲到最上面
     const emtMod0 = window.emtMod; let lastMod;
@@ -84,20 +103,28 @@
     };
 
     // ── 1. 急救紀錄：排隊依序送出
-    let q = Promise.resolve(); const recent = {};
+    let q = Promise.resolve(); const recent = {}, inflight = {};
     window.pAct = function (action, data, msg) {
       const id = pc && pc.CaseID; if (!id) return Promise.resolve(false);
-      const key = action + '|' + id + '|' + JSON.stringify(data || {});
-      if (action === 'recAdd' && recent[key] && Date.now() - recent[key] < 1500) { toast('已記錄，避免重複點擊', 'ok'); return Promise.resolve(false); }
-      recent[key] = Date.now();
+      if (selId && id !== selId) { toast('案件切換中，請稍候再點', 'err'); return Promise.resolve(false); }
+      const key = action + '|' + id + '|' + JSON.stringify(data || {}), gen = mgen;
+      if (action === 'recAdd') {
+        if (inflight[key]) { toast('送出中，請稍候', 'ok'); return Promise.resolve(false); }
+        if (recent[key] && Date.now() - recent[key] < 1500) { toast('剛剛已記錄，避免重複點擊', 'ok'); return Promise.resolve(false); }
+      }
+      inflight[key] = true;
       const run = async () => {
         try {
           const r = await api(action, Object.assign({ caseId: id }, data));
-          if (!r.success) { toast(r.message, 'err'); return false; }
-          if (!pc || pc.CaseID !== id) return true;
+          if (!r.success) { toast((r.message || '送出失敗') + '（未記錄，請再點一次）', 'err'); return false; }
+          recent[key] = Date.now();
+          if (!pc || pc.CaseID !== id) { if (msg) toast(msg + '（' + id + '）', 'ok'); return true; }
           if (r.case && !r.case.records) { r.case.records = pc.records; r.case.calls = r.case.calls || pc.calls; }
-          pc = r.case; closeModal(); if (msg) toast(msg, 'ok'); renderPanel(); return true;
-        } catch (e) { toast('送出失敗：' + e.message, 'err'); return false; }
+          if (r.case && r.case.CaseID === id) pc = r.case;
+          if (gen === mgen) closeModal();
+          if (msg) toast(msg, 'ok'); renderPanel(); return true;
+        } catch (e) { toast('送出失敗：' + e.message + '（未記錄）', 'err'); return false; }
+        finally { delete inflight[key]; }
       };
       const p = q.then(run, run); q = p.catch(() => {}); return p;
     };
@@ -108,12 +135,14 @@
       try { pc = null; selId = null; cases = []; } catch (e) {}
       ['panelBody', 'taskDetail', 'cathBody'].forEach(i => { const el = $(i); if (el) el.innerHTML = ''; });
     }
+    const clearMsgs = () => { try { ssoMsg(''); } catch (e) {} document.querySelectorAll('.ux-box').forEach(b => b.remove()); };
     const logout0 = window.logout;
-    if (typeof logout0 === 'function') window.logout = function () { wipePhi(); return logout0.apply(this, arguments); };
+    if (typeof logout0 === 'function') window.logout = function () { wipePhi(); clearMsgs(); return logout0.apply(this, arguments); };
     const start0 = window.startApp; let lastUser = null;
     if (typeof start0 === 'function') window.startApp = function () {
       if (CU && lastUser && lastUser !== CU.username) wipePhi();
       if (CU) lastUser = CU.username;
+      clearMsgs();
       const ret = start0.apply(this, arguments);
       if (CU && CU.role === 'cath') toast('請點一下畫面，啟用新案件提示音', 'ok');
       return ret;
@@ -156,8 +185,9 @@
       const b = $(btnId); let box = null, shown = false;
       const make = (cls, html) => {
         if (!b) return;
+        document.querySelectorAll('.ux-box').forEach(x => { if (x !== box) x.remove(); });
         if (!box) { box = document.createElement('div'); b.insertAdjacentElement('afterend', box); }
-        box.className = 'alert ' + cls; box.style.marginTop = '12px'; box.innerHTML = html;
+        box.className = 'alert ux-box ' + cls; box.style.marginTop = '12px'; box.innerHTML = html;
       };
       return {
         show() { shown = true; make('al-yellow', '<span>⏳</span><div><b>網路較慢，超過 15 秒還沒送出</b><br>請<b>直接打電話通知急診</b>，不要重複按送出；若稍後送達，畫面會自動顯示案件碼。</div>'); if (b) b.innerHTML = '<span class="spin"></span> 仍在送出…'; },
@@ -177,6 +207,8 @@
     }
     guard('emtSubmit', 'emtSubmit');
     guard('emtSubmitEcpr', 'emtSubmit2');
+    const reset0 = window.emtReset;
+    if (typeof reset0 === 'function') window.emtReset = function () { document.querySelectorAll('.ux-box').forEach(b => b.remove()); return reset0.apply(this, arguments); };
 
     // ── 8. ECPR 0/4
     const ecprCheck0 = window.ecprCheck;
@@ -233,6 +265,14 @@
       return closeOk0.apply(this, arguments);
     };
 
-    window.AMI_UX = 'v2.7';
+    // 登入回應比本檔載入還快時：計時器仍綁著舊的 poll，改綁新的
+    try {
+      if (TOKEN && CU) {
+        lastUser = CU.username; clearMsgs();
+        clearInterval(pollTimer); pollTimer = setInterval(window.poll, POLL_MS);
+      }
+    } catch (e) {}
+
+    window.AMI_UX = 'v2.7.1';
   } catch (e) { console.log('[AMI v2.7] 操作修正載入失敗', e); }
 })();
