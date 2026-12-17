@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0A0C10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>急重症啟動平台｜嘉義基督教醫院</title>
@@ -451,7 +453,7 @@ const ECPR_URL='https://cych05845-jpg.github.io/ECPR-dev/';
 async function api(action, data={}){
   const body = JSON.stringify(Object.assign({action, token:TOKEN}, data));
   try{
-    const r = body.length<=1500 ? await fetch(API+'?payload='+encodeURIComponent(body))
+    const r = false ? await fetch(API+'?payload='+encodeURIComponent(body))
       : await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
     const j = await r.json();
     if(j && j.relogin && TOKEN){ toast('登入逾時，請重新登入','err'); logout(); }
@@ -1500,5 +1502,6 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); 
 })();
 </script>
 <script src="ami_v24.js"></script>
+<script src="ami_sec.js"></script>
 </body>
 </html>
