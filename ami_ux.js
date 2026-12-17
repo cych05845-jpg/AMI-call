@@ -1,0 +1,238 @@
+/* 急重症啟動平台 v2.7 操作穩定性修正（ami_ux.js）
+ * 1. 急救紀錄連點兩種藥：改為排隊依序送出，不再丟掉第二筆（1.5 秒內同一顆重複點才忽略）
+ * 2. 不在「任務」頁也會有新案件提醒；導管室工作站有新啟動案件會嗶聲＋震動
+ * 3. 登出（或換人登入）時清除本機的病歷號、Barcode、姓名
+ * 4. 每 5 秒自動更新不再清掉尚未送出的輸入（預計到院、床號、自由紀錄、ICU 床位、導管結果…）
+ * 5. EMT 畫面自動更新不再跳回最上面
+ * 6. 送出通報超過 15 秒提示改打電話；所有連線 60 秒逾時
+ * 7. 修改時間跨午夜：自動取最接近原紀錄的日期（23:58 → 00:05 會存成隔天）
+ * 8. ECPR 0/4 送出前要再確認
+ * 9. 結案轉歸改為必選（不再預設「送心導管室」）
+ * 移除 index.html 中載入本檔的那一行即回到 v2.6
+ */
+(function () {
+  try {
+    const $ = id => document.getElementById(id);
+    const css = s => (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&');
+
+    // ── 6. API 逾時（60 秒），其餘同 v2.5（全 POST、登入逾時處理）
+    window.api = async function (action, data) {
+      const body = JSON.stringify(Object.assign({ action: action, token: TOKEN }, data || {}));
+      const ctl = window.AbortController ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), 60000) : null;
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, signal: ctl ? ctl.signal : undefined });
+        const j = await r.json();
+        if (j && j.relogin && TOKEN) { toast('登入逾時，請重新登入', 'err'); logout(); }
+        return j || { success: false, message: '沒有回應' };
+      } catch (e) {
+        return { success: false, message: (e && e.name === 'AbortError') ? '連線逾時（超過 60 秒）' : '連線失敗：' + e.message };
+      } finally { if (timer) clearTimeout(timer); }
+    };
+
+    // ── 4. 自動更新保留使用者尚未送出的輸入
+    function snap(root) {
+      const out = [];
+      if (!root) return out;
+      root.querySelectorAll('input,select,textarea').forEach(el => {
+        if (el.type === 'radio' || el.type === 'checkbox') {
+          if (el.checked !== el.defaultChecked) {
+            const sel = el.id ? '#' + css(el.id) : (el.name ? 'input[name="' + css(el.name) + '"][value="' + css(el.value) + '"]' : null);
+            if (sel) out.push({ sel: sel, checked: el.checked });
+          }
+          return;
+        }
+        if (!el.id || el.readOnly) return;
+        if (el.tagName === 'SELECT') {
+          let d = [...el.options].findIndex(o => o.defaultSelected); if (d < 0) d = 0;
+          if (el.selectedIndex !== d) out.push({ sel: '#' + css(el.id), value: el.value });
+          return;
+        }
+        if (el.value !== el.defaultValue) out.push({ sel: '#' + css(el.id), value: el.value });
+      });
+      return out;
+    }
+    function restore(root, list) {
+      if (!root) return;
+      list.forEach(x => {
+        const el = root.querySelector(x.sel); if (!el || el.disabled) return;
+        if ('checked' in x && (el.type === 'radio' || el.type === 'checkbox')) el.checked = x.checked;
+        else if ('value' in x) el.value = x.value;
+      });
+    }
+    function keep(fnName, rootIds) {
+      const o = window[fnName]; if (typeof o !== 'function') return;
+      window[fnName] = function () {
+        const roots = rootIds.map($), saved = roots.map(snap), y = window.scrollY;
+        const ret = o.apply(this, arguments);
+        roots.forEach((r, i) => restore(r, saved[i]));
+        if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+        return ret;
+      };
+    }
+    keep('renderPanel', ['panelBody']);
+    keep('renderTask', ['taskDetail', 'taskList']);
+    keep('renderCath', ['cathBody']);
+    keep('renderEMT', ['emtSent']);
+
+    // ── 5. EMT 畫面：只有切換類型時才捲到最上面
+    const emtMod0 = window.emtMod; let lastMod;
+    if (typeof emtMod0 === 'function') window.emtMod = function (m) {
+      const y = window.scrollY, same = (m === lastMod); lastMod = m;
+      emtMod0(m);
+      if (same) window.scrollTo(0, y);
+    };
+
+    // ── 1. 急救紀錄：排隊依序送出
+    let q = Promise.resolve(); const recent = {};
+    window.pAct = function (action, data, msg) {
+      const id = pc && pc.CaseID; if (!id) return Promise.resolve(false);
+      const key = action + '|' + id + '|' + JSON.stringify(data || {});
+      if (action === 'recAdd' && recent[key] && Date.now() - recent[key] < 1500) { toast('已記錄，避免重複點擊', 'ok'); return Promise.resolve(false); }
+      recent[key] = Date.now();
+      const run = async () => {
+        try {
+          const r = await api(action, Object.assign({ caseId: id }, data));
+          if (!r.success) { toast(r.message, 'err'); return false; }
+          if (!pc || pc.CaseID !== id) return true;
+          if (r.case && !r.case.records) { r.case.records = pc.records; r.case.calls = r.case.calls || pc.calls; }
+          pc = r.case; closeModal(); if (msg) toast(msg, 'ok'); renderPanel(); return true;
+        } catch (e) { toast('送出失敗：' + e.message, 'err'); return false; }
+      };
+      const p = q.then(run, run); q = p.catch(() => {}); return p;
+    };
+
+    // ── 3. 登出／換人：清除本機病歷號等
+    function wipePhi() {
+      try { Object.keys(PHI).forEach(k => delete PHI[k]); } catch (e) {}
+      try { pc = null; selId = null; cases = []; } catch (e) {}
+      ['panelBody', 'taskDetail', 'cathBody'].forEach(i => { const el = $(i); if (el) el.innerHTML = ''; });
+    }
+    const logout0 = window.logout;
+    if (typeof logout0 === 'function') window.logout = function () { wipePhi(); return logout0.apply(this, arguments); };
+    const start0 = window.startApp; let lastUser = null;
+    if (typeof start0 === 'function') window.startApp = function () {
+      if (CU && lastUser && lastUser !== CU.username) wipePhi();
+      if (CU) lastUser = CU.username;
+      const ret = start0.apply(this, arguments);
+      if (CU && CU.role === 'cath') toast('請點一下畫面，啟用新案件提示音', 'ok');
+      return ret;
+    };
+
+    // ── 2. 新案件提醒：任何頁面都會檢查
+    document.addEventListener('pointerdown', () => {
+      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {}
+    }, { passive: true });
+    const alarm = (msg) => { beep(); setTimeout(beep, 900); toast(msg, 'err'); try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {} };
+    let cathSeen = null;
+    function cathCheck(list) {
+      const now = new Set(list.filter(c => (c.module || 'AMI') === 'AMI' && c.cvDecision === 'activate' && c.status === 'activated').map(c => c.CaseID));
+      if (cathSeen) { const fresh = [...now].filter(k => !cathSeen.has(k)); if (fresh.length) alarm('🫀 導管室啟動：' + fresh[0]); }
+      cathSeen = now;
+    }
+    const loadCath0 = window.loadCath;
+    if (typeof loadCath0 === 'function') window.loadCath = async function () {
+      const ret = await loadCath0.apply(this, arguments);
+      try { cathCheck(cathCases); } catch (e) {}
+      return ret;
+    };
+    const poll0 = window.poll;
+    if (typeof poll0 === 'function') window.poll = async function () {
+      await poll0.apply(this, arguments);
+      if (!TOKEN || !CU || document.hidden) return;
+      const watch = ['np', 'cv', 'dr', 'ern', 'tech', 'tech2', 'nurse'];
+      if (watch.includes(CU.role) && page !== 'pageTask') {
+        const r = await api('getCases', { scope: 'active' });
+        if (r.success) { cases = r.cases; checkNew(); }
+      }
+      if (CU.role === 'cath' && page !== 'pageCath') {
+        const r = await api('getCases', { scope: 'recent', days: 2 });
+        if (r.success) cathCheck(r.cases);
+      }
+    };
+
+    // ── 6. 送出通報逾時提示
+    function slowBox(btnId) {
+      const b = $(btnId); let box = null, shown = false;
+      const make = (cls, html) => {
+        if (!b) return;
+        if (!box) { box = document.createElement('div'); b.insertAdjacentElement('afterend', box); }
+        box.className = 'alert ' + cls; box.style.marginTop = '12px'; box.innerHTML = html;
+      };
+      return {
+        show() { shown = true; make('al-yellow', '<span>⏳</span><div><b>網路較慢，超過 15 秒還沒送出</b><br>請<b>直接打電話通知急診</b>，不要重複按送出；若稍後送達，畫面會自動顯示案件碼。</div>'); if (b) b.innerHTML = '<span class="spin"></span> 仍在送出…'; },
+        done(ok) {
+          if (ok) { if (box) box.remove(); return; }
+          make('al-red', '<span>📞</span><div><b>送出失敗</b><br>請<b>直接打電話通知急診</b>；網路恢復後可再按一次送出。</div>');
+        }
+      };
+    }
+    function guard(fnName, btnId) {
+      const o = window[fnName]; if (typeof o !== 'function') return;
+      window[fnName] = async function () {
+        const before = emt.caseId, box = slowBox(btnId), t = setTimeout(() => box.show(), 15000);
+        try { return await o.apply(this, arguments); }
+        finally { clearTimeout(t); box.done(!!emt.caseId && emt.caseId !== before); }
+      };
+    }
+    guard('emtSubmit', 'emtSubmit');
+    guard('emtSubmitEcpr', 'emtSubmit2');
+
+    // ── 8. ECPR 0/4
+    const ecprCheck0 = window.ecprCheck;
+    if (typeof ecprCheck0 === 'function') window.ecprCheck = function () {
+      const ret = ecprCheck0.apply(this, arguments);
+      const el = $('ecprVerdict');
+      if (el && emt.crit.size === 0 && emt.excl.size === 0)
+        el.innerHTML = '<div class="alert al-red" style="margin-top:14px"><span>⚠️</span><div><b>尚未勾選任何符合條件（0/4）</b><br>請確認條件；仍要通報時，送出前會再確認一次</div></div>';
+      return ret;
+    };
+    const ecprSend0 = window.emtSubmitEcpr;
+    window.emtSubmitEcpr = function () {
+      if (emt.crit.size === 0) {
+        confirmBox('0/4：沒有符合任何 ECPR 條件', '確定仍要通報 ECPR？若不確定，建議改走一般 OHCA 流程，或直接打電話給急診。', () => { closeModal(); ecprSend0(); });
+        return;
+      }
+      return ecprSend0.apply(this, arguments);
+    };
+
+    // ── 7. 修改時間跨午夜
+    function nearest(base, H, M) {
+      const b = new Date(base || Date.now()); let best = null;
+      [-1, 0, 1].forEach(d => {
+        const t = new Date(b); t.setDate(t.getDate() + d); t.setHours(H, M, 0, 0);
+        if (t.getTime() > Date.now() + 60000) return;
+        if (!best || Math.abs(t - b) < Math.abs(best - b)) best = t;
+      });
+      if (!best) { best = new Date(b); best.setHours(H, M, 0, 0); }
+      return best;
+    }
+    window.recTimeOk = function (id) {
+      const r = (pc.records || []).find(x => x.id === id), v = val('rtT'); if (!v || !r) return;
+      const [H, M] = v.split(':').map(Number), t = nearest(r.t, H, M);
+      pAct('recTime', { id: id, t: t.toISOString() }, '已修改時間：' + dt(t));
+    };
+    window.cathEditOk = function (id, k) {
+      const v = val('ceT'); if (!v) return;
+      const c = cathCases.find(x => x.CaseID === id), base = c ? cm(c)[k] : null;
+      const [H, M] = v.split(':').map(Number), t = nearest(base, H, M);
+      cathMark(id, k, t.toISOString());
+    };
+
+    // ── 9. 結案轉歸必選
+    const closeAsk0 = window.closeAsk;
+    if (typeof closeAsk0 === 'function') window.closeAsk = function () {
+      const ret = closeAsk0.apply(this, arguments);
+      const s = $('ocK');
+      if (s) { const o = document.createElement('option'); o.value = ''; o.textContent = '— 請選擇轉歸（必選）—'; s.insertBefore(o, s.firstChild); s.value = ''; }
+      return ret;
+    };
+    const closeOk0 = window.closeOk;
+    if (typeof closeOk0 === 'function') window.closeOk = function () {
+      if (!val('ocK')) { toast('請選擇轉歸', 'err'); const s = $('ocK'); if (s) s.focus(); return; }
+      return closeOk0.apply(this, arguments);
+    };
+
+    window.AMI_UX = 'v2.7';
+  } catch (e) { console.log('[AMI v2.7] 操作修正載入失敗', e); }
+})();
