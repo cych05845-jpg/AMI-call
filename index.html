@@ -1485,7 +1485,7 @@ setInterval(()=>{ document.querySelectorAll('[data-since]').forEach(el=>el.textC
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); });
 
 // 啟動：有登入紀錄就直接進入
-(async()=>{
+(async function boot(){
   if(API.indexOf('PASTE_')===0){ toast('請先在 index.html 設定 API 網址','err'); }
   const t=lsGet('ami_token');
   if(t){
@@ -1496,7 +1496,8 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); 
       const cu=window.ACCOUNT && ACCOUNT.cachedUser();
       if(CU.sso && window.ACCOUNT && (!ACCOUNT.token() || (cu && uk(cu.empId)!==uk(CU.username)))){ TOKEN=null; CU=null; lsSet('ami_token',null); }
       else { startApp(); return; }
-    } else { TOKEN=null; lsSet('ami_token',null); }
+    } else if(/^連線/.test(r.message||'')){ TOKEN=null; ssoMsg('⚠ 目前連不上網路。登入狀態仍保留，恢復連線後會自動進入。','al-yellow'); setTimeout(boot,5000); return; }
+    else { TOKEN=null; lsSet('ami_token',null); }
   }
   await trySso();
 })();
@@ -1504,5 +1505,6 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) poll(); 
 <script src="ami_v24.js"></script>
 <script src="ami_sec.js"></script>
 <script src="ami_fix.js"></script>
+<script src="ami_ux.js"></script>
 </body>
 </html>
