@@ -273,6 +273,40 @@
       }
     } catch (e) {}
 
-    window.AMI_UX = 'v2.7.1';
+    // ── v2.7.2 字體與對比：整體放大、深色模式淡灰字加亮、右上「字」可切換 標準／大／特大
+    try {
+      const st = document.createElement('style'); st.id = 'uxView';
+      st.textContent = [
+        'html{font-size:17px}', '@media(min-width:900px){html{font-size:18px}}',
+        'html.fs-l{font-size:19px}', 'html.fs-xl{font-size:21px}',
+        'html:not([data-theme=light]){--text2:#C9CFD9;--text3:#A9B2C1;--border:rgba(255,255,255,.12);--border2:rgba(255,255,255,.24)}',
+        'html[data-theme=light]{--text2:#374151;--text3:#4B5563}',
+        '.nav-sub,.card-sub,.fg label,.tag,.ni .l,.logo p,.btn-sm,.chip,.sec-t small,.case-li .r2,.calls th,.tl-t,.tl-w,.metric .l,.legend,.aip-disc,.ai-n,.ai-h,.pl,.muted,.aip-sub{font-size:.86rem}',
+        '.pt,.gauge .gv span{font-size:.75rem}',
+        '.acsp{font-size:1rem}', '.ap-time label,.ap-id label,.ap-dels,.ab .cnt,.cnt,.exd .exfoot{font-size:.86rem}',
+        '.acsp [style*="color:#66717c"],.cs-b span{color:#4b5563!important}'
+      ].join('\n');
+      document.head.appendChild(st);
+      const FS = [['', '標準'], ['fs-l', '大'], ['fs-xl', '特大']];
+      const fsApply = () => {
+        const v = lsGet('ami_fs') || ''; const h = document.documentElement;
+        h.classList.remove('fs-l', 'fs-xl'); if (v) h.classList.add(v);
+        const it = FS.find(x => x[0] === v) || FS[0];
+        document.querySelectorAll('.fsBtn').forEach(b => b.title = '字體：' + it[1] + '（點一下切換）');
+      };
+      window.fsCycle = function () {
+        const v = lsGet('ami_fs') || ''; const i = FS.findIndex(x => x[0] === v);
+        const nx = FS[(i + 1) % FS.length]; lsSet('ami_fs', nx[0] || null); fsApply(); toast('字體：' + nx[1], 'ok');
+      };
+      document.querySelectorAll('.theme-btn:not(#loginTheme)').forEach(p => {
+        if (p.nextElementSibling && p.nextElementSibling.classList.contains('fsBtn')) return;
+        const b = document.createElement('div'); b.className = 'chip fsBtn'; b.style.fontWeight = '800';
+        b.textContent = '字'; b.setAttribute('aria-label', '切換字體大小'); b.onclick = window.fsCycle;
+        p.insertAdjacentElement('afterend', b);
+      });
+      fsApply();
+    } catch (e) {}
+
+    window.AMI_UX = 'v2.7.2';
   } catch (e) { console.log('[AMI v2.7] 操作修正載入失敗', e); }
 })();
